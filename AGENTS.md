@@ -33,4 +33,4 @@ use the editor.
 - Listings live as static data in `src/data/houses.ts`; filtering logic (`filterHouses`) is pure and covered by `src/data/houses.test.ts` — no backend until booking/owner features are requested.
 - Catalog filters are stored in URL search params parsed by `src/data/catalog-search.ts`, so filtered views are shareable links.
 - Maps use Google Maps JS via the Lovable-managed connector, loaded once by `src/lib/google-maps.ts` and rendered only inside `<ClientOnly>`.
-- Vite  lists every UI package the app imports (radix, lucide, cva); add new ones there so mid-session re-optimization never serves a duplicate React.
+- Vite `optimizeDeps.include` lists the UI packages the app imports (radix, lucide, cva); add new ones there so mid-session re-optimization never serves a duplicate React.
