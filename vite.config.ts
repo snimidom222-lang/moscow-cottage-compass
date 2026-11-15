@@ -15,4 +15,20 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    // Pre-bundle UI deps at startup so the browser never mixes a stale React chunk
+    // with deps discovered later (that caused "Cannot read properties of null (reading 'useMemo')").
+    optimizeDeps: {
+      include: [
+        "@radix-ui/react-select",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-dialog",
+        "@radix-ui/react-slider",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge",
+        "lucide-react",
+      ],
+    },
+  },
 });
