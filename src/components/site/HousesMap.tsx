@@ -1,3 +1,4 @@
+/// <reference types="google.maps" />
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 
