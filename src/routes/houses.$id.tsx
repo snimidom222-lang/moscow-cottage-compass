@@ -97,13 +97,13 @@ function HousePage() {
           </p>
         </div>
 
-        <div className="mt-6 grid gap-3 md:grid-cols-[2fr_1fr] md:grid-rows-2">
+        <div className="mt-6 grid gap-3 md:h-[560px] md:grid-cols-[2fr_1fr] md:grid-rows-2">
           <img
             src={main}
             alt={house.title}
             width={1280}
             height={896}
-            className="h-full max-h-[560px] w-full rounded-3xl object-cover md:row-span-2"
+            className="aspect-[4/3] w-full rounded-3xl object-cover md:row-span-2 md:aspect-auto md:h-full"
           />
           {rest.map((src, i) => (
             <img
@@ -113,7 +113,7 @@ function HousePage() {
               loading="lazy"
               width={1280}
               height={896}
-              className="hidden h-full w-full rounded-3xl object-cover md:block"
+              className="hidden h-full min-h-0 w-full rounded-3xl object-cover md:block"
             />
           ))}
         </div>

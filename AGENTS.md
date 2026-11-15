@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Listings live as static data in `src/data/houses.ts`; filtering logic (`filterHouses`) is pure and covered by `src/data/houses.test.ts` — no backend until booking/owner features are requested.
+- Catalog filters are stored in URL search params parsed by `src/data/catalog-search.ts`, so filtered views are shareable links.
+- Maps use Google Maps JS via the Lovable-managed connector, loaded once by `src/lib/google-maps.ts` and rendered only inside `<ClientOnly>`.
