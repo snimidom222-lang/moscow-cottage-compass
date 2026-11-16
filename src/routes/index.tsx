@@ -187,8 +187,7 @@ function Index() {
             Дома и коттеджи <em className="text-accent">для отдыха</em> за городом
           </h1>
           <p className="animate-rise mt-5 max-w-xl text-base opacity-90 [animation-delay:200ms] md:text-lg">
-            Баня, бассейн, бильярд и банкетный зал — подберите дом под свою компанию от 2 до 30
-            человек.
+            Баня, бассейн, бильярд и банкетный зал — подберите дом под свою компанию.
           </p>
           <div className="animate-rise mt-8 max-w-3xl [animation-delay:300ms]">
             <HeroSearch />
