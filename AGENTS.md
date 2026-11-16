@@ -35,3 +35,4 @@ use the editor.
 - Catalog filters are stored in URL search params parsed by `src/data/catalog-search.ts`, so filtered views are shareable links.
 - Maps use Google Maps JS via the Lovable-managed connector, loaded once by `src/lib/google-maps.ts` and rendered only inside `<ClientOnly>`.
 - Vite `optimizeDeps.include` lists the UI packages the app imports (radix, lucide, cva); add new ones there so mid-session re-optimization never serves a duplicate React.
+- AI house matching (`/podbor`): the `matchHouses` server fn calls Lovable AI Gateway (Responses API, streamed, structured output) from `src/lib/ai/house-match.server.ts`, loaded inside the handler; the model only sees the static catalog, and `normalizeMatches` in `src/data/house-match.ts` (tested) drops any house id not in the catalog — so guests are never shown invented houses.
