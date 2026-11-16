@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { LayoutGrid, Map, Phone, TreePine } from "lucide-react";
+import { LayoutGrid, Map, Phone, Sparkles, TreePine } from "lucide-react";
 
 export const PHONE_DISPLAY = "+7 (495) 000-00-00";
 export const PHONE_HREF = "tel:+74950000000";
@@ -26,7 +26,7 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
             className="flex items-center gap-1.5 rounded-full px-3 py-2 transition-colors hover:bg-foreground/10"
           >
             <LayoutGrid className="size-4" aria-hidden />
-            <span>Каталог</span>
+            <span className="hidden sm:inline">Каталог</span>
           </Link>
           <Link
             to="/catalog"
@@ -34,7 +34,14 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
             className="flex items-center gap-1.5 rounded-full px-3 py-2 transition-colors hover:bg-foreground/10"
           >
             <Map className="size-4" aria-hidden />
-            <span>Карта</span>
+            <span className="hidden sm:inline">Карта</span>
+          </Link>
+          <Link
+            to="/podbor"
+            className="flex items-center gap-1.5 rounded-full px-3 py-2 transition-colors hover:bg-foreground/10"
+          >
+            <Sparkles className="size-4" aria-hidden />
+            <span>Подбор</span>
           </Link>
           <a
             href={PHONE_HREF}
