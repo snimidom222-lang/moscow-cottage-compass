@@ -26,7 +26,7 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
             className="flex items-center gap-1.5 rounded-full px-3 py-2 transition-colors hover:bg-foreground/10"
           >
             <LayoutGrid className="size-4" aria-hidden />
-            <span className="hidden sm:inline">Каталог</span>
+            <span className="sr-only sm:not-sr-only">Каталог</span>
           </Link>
           <Link
             to="/catalog"
@@ -34,7 +34,7 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
             className="flex items-center gap-1.5 rounded-full px-3 py-2 transition-colors hover:bg-foreground/10"
           >
             <Map className="size-4" aria-hidden />
-            <span className="hidden sm:inline">Карта</span>
+            <span className="sr-only sm:not-sr-only">Карта</span>
           </Link>
           <Link
             to="/podbor"

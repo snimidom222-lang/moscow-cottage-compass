@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CatalogRouteImport } from './routes/catalog'
+import { Route as PodborRouteImport } from './routes/podbor'
 import { Route as HousesIdRouteImport } from './routes/houses.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const CatalogRoute = CatalogRouteImport.update({
   path: '/catalog',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PodborRoute = PodborRouteImport.update({
+  id: '/podbor',
+  path: '/podbor',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HousesIdRoute = HousesIdRouteImport.update({
   id: '/houses/$id',
   path: '/houses/$id',
@@ -32,30 +38,34 @@ const HousesIdRoute = HousesIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/catalog': typeof CatalogRoute
+  '/podbor': typeof PodborRoute
   '/houses/$id': typeof HousesIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/catalog': typeof CatalogRoute
+  '/podbor': typeof PodborRoute
   '/houses/$id': typeof HousesIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/catalog': typeof CatalogRoute
+  '/podbor': typeof PodborRoute
   '/houses/$id': typeof HousesIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/catalog' | '/houses/$id'
+  fullPaths: '/' | '/catalog' | '/podbor' | '/houses/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/catalog' | '/houses/$id'
-  id: '__root__' | '/' | '/catalog' | '/houses/$id'
+  to: '/' | '/catalog' | '/podbor' | '/houses/$id'
+  id: '__root__' | '/' | '/catalog' | '/podbor' | '/houses/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CatalogRoute: typeof CatalogRoute
+  PodborRoute: typeof PodborRoute
   HousesIdRoute: typeof HousesIdRoute
 }
 
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CatalogRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/podbor': {
+      id: '/podbor'
+      path: '/podbor'
+      fullPath: '/podbor'
+      preLoaderRoute: typeof PodborRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/houses/$id': {
       id: '/houses/$id'
       path: '/houses/$id'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CatalogRoute: CatalogRoute,
+  PodborRoute: PodborRoute,
   HousesIdRoute: HousesIdRoute,
 }
 export const routeTree = rootRouteImport

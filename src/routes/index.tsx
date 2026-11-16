@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Map, Search } from "lucide-react";
+import { ArrowRight, Map, Search, Sparkles } from "lucide-react";
 import { useState } from "react";
 
 import heroImg from "@/assets/hero.jpg";
@@ -8,6 +8,7 @@ import { HouseCard } from "@/components/site/HouseCard";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 import {
   Select,
   SelectContent,
@@ -109,6 +110,51 @@ function HeroSearch() {
   );
 }
 
+function AiMatchTeaser() {
+  const navigate = useNavigate();
+  const [text, setText] = useState("");
+  return (
+    <section className="container-page mt-20 md:mt-28">
+      <div className="grid gap-8 rounded-[2rem] bg-forest p-8 text-forest-foreground md:grid-cols-[1fr_1.2fr] md:p-14">
+        <div>
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest opacity-80">
+            <Sparkles className="size-4" aria-hidden /> Подбор с ИИ
+          </p>
+          <h2 className="mt-3 text-4xl md:text-5xl">
+            Не знаете, что выбрать? <em>Просто опишите отдых</em>
+          </h2>
+          <p className="mt-4 max-w-md opacity-80">
+            Повод, компания, бюджет и любимые развлечения — подберём дома из каталога и объясним,
+            почему каждый подходит.
+          </p>
+        </div>
+        <form
+          className="flex flex-col gap-3 self-end rounded-3xl bg-card p-3 text-foreground shadow-lift"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void navigate({ to: "/podbor", search: { q: text.trim() || undefined } });
+          }}
+        >
+          <label htmlFor="home-match" className="sr-only">
+            Опишите, какой отдых вы планируете
+          </label>
+          <Textarea
+            id="home-match"
+            rows={3}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder="Например: выпускной на 20 человек, нужен бассейн и банкетный зал, недалеко от Москвы"
+            className="resize-none border-0 bg-transparent text-base shadow-none focus-visible:ring-0 md:text-base"
+          />
+          <Button type="submit" size="lg" className="self-end">
+            <Sparkles /> Подобрать дома
+          </Button>
+        </form>
+      </div>
+    </section>
+  );
+}
+
 function Index() {
   const popular = filterHouses(HOUSES, { sort: "popular" }).slice(0, 6);
   const featuredAmenities = (["banya", "pool", "billiards", "banquet"] as const).map((key) => ({
@@ -201,6 +247,8 @@ function Index() {
           ))}
         </div>
       </section>
+
+      <AiMatchTeaser />
 
       <section className="container-page mt-20 md:mt-28">
         <div className="flex items-end justify-between gap-4">

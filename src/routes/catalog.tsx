@@ -1,5 +1,5 @@
-import { ClientOnly, createFileRoute, useNavigate } from "@tanstack/react-router";
-import { LayoutGrid, Map as MapIcon, SlidersHorizontal, X } from "lucide-react";
+import { ClientOnly, createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { LayoutGrid, Map as MapIcon, SlidersHorizontal, Sparkles, X } from "lucide-react";
 import { useMemo } from "react";
 
 import { CatalogFilters } from "@/components/site/CatalogFilters";
@@ -81,11 +81,18 @@ function CatalogPage() {
     <div className="min-h-screen">
       <SiteHeader />
       <main className="container-page pt-8 md:pt-12">
-        <div className="flex flex-col gap-1">
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary">
-            Москва и Подмосковье
-          </p>
-          <h1 className="text-4xl md:text-6xl">Дома и коттеджи</h1>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-col gap-1">
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary">
+              Москва и Подмосковье
+            </p>
+            <h1 className="text-4xl md:text-6xl">Дома и коттеджи</h1>
+          </div>
+          <Button asChild variant="outline" className="rounded-full">
+            <Link to="/podbor">
+              <Sparkles /> Подобрать с ИИ по описанию
+            </Link>
+          </Button>
         </div>
 
         <div className="mt-8 grid gap-10 lg:grid-cols-[300px_1fr]">
