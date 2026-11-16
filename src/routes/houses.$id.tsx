@@ -1,11 +1,12 @@
 import { ClientOnly, Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { ArrowLeft, BedDouble, CalendarDays, MapPin, Phone, Ruler, Star, Users } from "lucide-react";
+import { ArrowLeft, BedDouble, CalendarDays, MapPin, Ruler, Star, Users } from "lucide-react";
 
 import { AmenityIcon } from "@/components/site/AmenityIcon";
+import { BookingForm } from "@/components/site/BookingForm";
 import { HouseCard } from "@/components/site/HouseCard";
 import { HousesMap } from "@/components/site/HousesMap";
 import { SiteFooter } from "@/components/site/SiteFooter";
-import { PHONE_DISPLAY, PHONE_HREF, SiteHeader } from "@/components/site/SiteHeader";
+import { SiteHeader } from "@/components/site/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { HOUSES, amenityLabel, formatPrice, getHouse, guestsWord } from "@/data/houses";
 
@@ -161,14 +162,14 @@ function HousePage() {
             </section>
           </div>
 
-          <aside>
-            <div className="sticky top-28 rounded-3xl bg-card p-6 shadow-lift">
+          <aside id="booking" className="scroll-mt-24">
+            <div className="rounded-3xl bg-card p-6 shadow-lift">
               <p className="text-sm text-muted-foreground">Стоимость</p>
               <p className="mt-1 font-display text-4xl">
                 {formatPrice(house.pricePerNight)}
                 <span className="font-sans text-base text-muted-foreground"> / сутки</span>
               </p>
-              <ul className="mt-5 space-y-2.5 text-sm">
+              <ul className="mt-4 space-y-2 text-sm">
                 <li className="flex items-center gap-2">
                   <CalendarDays className="size-4 text-primary" aria-hidden />
                   Минимум {house.minNights} {house.minNights === 1 ? "сутки" : "суток"}
@@ -178,12 +179,10 @@ function HousePage() {
                   До {house.guests} {guestsWord(house.guests)}
                 </li>
               </ul>
-              <Button asChild size="xl" className="mt-6 w-full">
-                <a href={PHONE_HREF}>
-                  <Phone /> Узнать свободные даты
-                </a>
-              </Button>
-              <p className="mt-3 text-center text-sm text-muted-foreground">{PHONE_DISPLAY}</p>
+              <div className="mt-6 border-t pt-6">
+                <h2 className="mb-4 text-2xl">Заявка на бронь</h2>
+                <BookingForm house={house} />
+              </div>
             </div>
           </aside>
         </div>
@@ -199,7 +198,18 @@ function HousePage() {
           </section>
         )}
       </main>
-      <SiteFooter />
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t bg-card/95 px-4 py-3 backdrop-blur lg:hidden">
+        <p className="font-display text-2xl">
+          {formatPrice(house.pricePerNight)}
+          <span className="font-sans text-sm text-muted-foreground"> / сутки</span>
+        </p>
+        <Button asChild>
+          <a href="#booking">Выбрать даты</a>
+        </Button>
+      </div>
+      <div className="pb-20 lg:pb-0">
+        <SiteFooter />
+      </div>
     </div>
   );
 }
