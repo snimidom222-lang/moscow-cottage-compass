@@ -12,7 +12,7 @@ export function moscowToday(now: Date = new Date()): string {
 }
 
 function isoToUtc(iso: string): number {
-  const [y, m, d] = iso.split("-").map(Number);
+  const [y = 0, m = 1, d = 1] = iso.split("-").map(Number);
   return Date.UTC(y, m - 1, d);
 }
 
