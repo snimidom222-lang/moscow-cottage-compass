@@ -18,7 +18,7 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
           <span className="flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground">
             <TreePine className="size-5" aria-hidden />
           </span>
-          <span className="font-display text-2xl leading-none">Загородом</span>
+          <span className="font-display text-2xl leading-none">СнимиДом</span>
         </Link>
         <nav className="flex items-center gap-1 text-sm font-medium md:gap-2">
           <Link
