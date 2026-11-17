@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import { createServerFn } from "@tanstack/react-start";
 
 import { bookingRequestSchema, checkBooking, moscowToday } from "@/data/booking";
+import { getHouse } from "@/data/houses";
 import type { Database } from "@/integrations/supabase/types";
 
 export type SubmitBookingResult = { ok: true; id: string } | { ok: false; error: string };
@@ -9,7 +10,12 @@ export type SubmitBookingResult = { ok: true; id: string } | { ok: false; error:
 export const submitBookingRequest = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => bookingRequestSchema.parse(input))
   .handler(async ({ data }): Promise<SubmitBookingResult> => {
-    const check = checkBooking(data, moscowToday());
+    let house = getHouse(data.houseId);
+    if (!house) {
+      const { fetchApprovedHouse } = await import("@/lib/listings.server");
+      house = (await fetchApprovedHouse(data.houseId)) ?? undefined;
+    }
+    const check = checkBooking(data, moscowToday(), house);
     if (!check.ok) return check;
 
     const url = process.env["SUPABASE_URL"]!;

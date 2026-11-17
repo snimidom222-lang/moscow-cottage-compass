@@ -1,5 +1,6 @@
 import { ClientOnly, createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { LayoutGrid, Map as MapIcon, SlidersHorizontal, Sparkles, X } from "lucide-react";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 
 import { CatalogFilters } from "@/components/site/CatalogFilters";
@@ -17,11 +18,13 @@ import {
 } from "@/components/ui/select";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { parseCatalogSearch, type CatalogSearch } from "@/data/catalog-search";
-import { HOUSES, amenityLabel, filterHouses, formatPrice, type SortKey } from "@/data/houses";
+import { amenityLabel, filterHouses, formatPrice, type SortKey } from "@/data/houses";
+import { catalogHousesQuery } from "@/lib/catalog-query";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/catalog")({
   validateSearch: (raw: Record<string, unknown>): CatalogSearch => parseCatalogSearch(raw),
+  loader: ({ context }) => context.queryClient.ensureQueryData(catalogHousesQuery),
   head: () => ({
     meta: [
       { title: "Каталог домов и коттеджей в Подмосковье — Загородом" },
@@ -53,7 +56,8 @@ function housesWord(n: number) {
 function CatalogPage() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/catalog" });
-  const results = useMemo(() => filterHouses(HOUSES, search), [search]);
+  const { data: houses } = useSuspenseQuery(catalogHousesQuery);
+  const results = useMemo(() => filterHouses(houses, search), [houses, search]);
   const view = search.view ?? "list";
 
   const update = (patch: Partial<CatalogSearch>) => {

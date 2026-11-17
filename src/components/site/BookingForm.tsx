@@ -1,5 +1,5 @@
 import { useServerFn } from "@tanstack/react-start";
-import { format } from "date-fns";
+import { format, subDays } from "date-fns";
 import { ru as ruDateFns } from "date-fns/locale";
 import { CalendarDays, CheckCircle2, Loader2, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
@@ -64,7 +64,7 @@ export function BookingForm({ house }: { house: House }) {
       comment,
     });
     if (!parsed.success) return setError(parsed.error.issues[0]?.message ?? "Проверьте форму");
-    const rules = checkBooking(parsed.data, moscowToday());
+    const rules = checkBooking(parsed.data, moscowToday(), house);
     if (!rules.ok) return setError(rules.error);
 
     setPending(true);
@@ -79,6 +79,7 @@ export function BookingForm({ house }: { house: House }) {
     }
   };
 
+  const freeDays = house.availableDates ? new Set(house.availableDates) : null;
   const fmt = (iso: string) => format(new Date(iso + "T00:00:00"), "d MMMM", { locale: ruDateFns });
 
   if (sent) {
@@ -133,12 +134,28 @@ export function BookingForm({ house }: { house: House }) {
               selected={range}
               onSelect={setRange}
               numberOfMonths={1}
-              disabled={{ before: new Date(moscowToday() + "T00:00:00") }}
+              disabled={[
+                { before: new Date(moscowToday() + "T00:00:00") },
+                // A free night d also makes d+1 clickable as the check-out day.
+                ...(freeDays
+                  ? [(d: Date) => !freeDays.has(toIso(d)) && !freeDays.has(toIso(subDays(d, 1)))]
+                  : []),
+              ]}
+              excludeDisabled
+              defaultMonth={
+                freeDays && house.availableDates?.[0]
+                  ? new Date(
+                      (house.availableDates.find((d) => d >= moscowToday()) ?? house.availableDates[0]) +
+                        "T00:00:00",
+                    )
+                  : undefined
+              }
               initialFocus
               className="pointer-events-auto p-3"
             />
             <p className="border-t px-4 py-2 text-xs text-muted-foreground">
               Минимум {house.minNights} {nightsWord(house.minNights)}
+              {freeDays && " · доступны только свободные даты"}
             </p>
           </PopoverContent>
         </Popover>

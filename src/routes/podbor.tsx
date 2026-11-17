@@ -26,7 +26,7 @@ import {
   type MatchFit,
   type MatchResult,
 } from "@/data/house-match";
-import { amenityLabel, formatPrice, getHouse } from "@/data/houses";
+import { amenityLabel, formatPrice, type House } from "@/data/houses";
 import { matchHouses } from "@/lib/house-match.functions";
 import { cn } from "@/lib/utils";
 
@@ -70,7 +70,7 @@ const FIT_STYLES: Record<MatchFit, string> = {
 type Status =
   | { kind: "idle" }
   | { kind: "loading" }
-  | { kind: "done"; query: string; result: MatchResult }
+  | { kind: "done"; query: string; result: MatchResult; houses: House[] }
   | { kind: "error"; message: string };
 
 function PodborPage() {
@@ -97,7 +97,7 @@ function PodborPage() {
       const res = await runMatch({ data: parsed.data });
       setStatus(
         res.ok
-          ? { kind: "done", query: parsed.data.query, result: res.result }
+          ? { kind: "done", query: parsed.data.query, result: res.result, houses: res.houses }
           : { kind: "error", message: res.error },
       );
     } catch (e) {
@@ -198,7 +198,7 @@ function PodborPage() {
               </Button>
             </div>
           )}
-          {status.kind === "done" && <Results result={status.result} />}
+          {status.kind === "done" && <Results result={status.result} houses={status.houses} />}
         </div>
       </main>
       <SiteFooter />
@@ -231,7 +231,7 @@ function LoadingState() {
   );
 }
 
-function Results({ result }: { result: MatchResult }) {
+function Results({ result, houses }: { result: MatchResult; houses: House[] }) {
   return (
     <div>
       {result.summary && <p className="max-w-3xl text-lg leading-relaxed">{result.summary}</p>}
@@ -245,7 +245,7 @@ function Results({ result }: { result: MatchResult }) {
       ) : (
         <ol className="mt-8 grid gap-5">
           {result.matches.map((m, i) => {
-            const house = getHouse(m.houseId);
+            const house = houses.find((h) => h.id === m.houseId);
             if (!house) return null;
             return (
               <li
@@ -284,7 +284,7 @@ function Results({ result }: { result: MatchResult }) {
                     </span>
                     <span className="flex items-center gap-1 normal-case tracking-normal">
                       <Star className="size-3.5 fill-primary text-primary" aria-hidden />
-                      {house.rating.toFixed(1)}
+                      {house.rating === null ? "Новый" : house.rating.toFixed(1)}
                     </span>
                   </p>
                   <h2 className="mt-1.5 text-3xl leading-tight">{house.title}</h2>

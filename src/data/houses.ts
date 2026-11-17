@@ -55,13 +55,21 @@ export interface House {
   bedrooms: number;
   areaM2: number;
   minNights: number;
-  rating: number;
+  /** null for owner-added houses that have no reviews yet. */
+  rating: number | null;
   reviews: number;
   amenities: AmenityKey[];
   images: string[];
   description: string;
-  lat: number;
-  lng: number;
+  lat: number | null;
+  lng: number | null;
+  /** YYYY-MM-DD days the owner rents the house out; undefined means any day (example houses). */
+  availableDates?: string[] | undefined;
+}
+
+/** Example houses plus owner houses approved by a manager. */
+export function mergeCatalog(ownerHouses: House[]): House[] {
+  return [...ownerHouses, ...HOUSES];
 }
 
 export const HOUSES: House[] = [
@@ -335,7 +343,7 @@ export function filterHouses(houses: House[], f: HouseFilters): House[] {
   return [...result].sort((a, b) => {
     if (sort === "price-asc") return a.pricePerNight - b.pricePerNight;
     if (sort === "price-desc") return b.pricePerNight - a.pricePerNight;
-    return b.rating * Math.log(b.reviews + 1) - a.rating * Math.log(a.reviews + 1);
+    return (b.rating ?? 0) * Math.log(b.reviews + 1) - (a.rating ?? 0) * Math.log(a.reviews + 1);
   });
 }
 

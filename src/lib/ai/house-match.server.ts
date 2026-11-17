@@ -3,15 +3,15 @@ import { APICallError, NoObjectGeneratedError, Output, streamText } from "ai";
 import { z } from "zod";
 
 import { MATCH_FITS, MAX_MATCHES, catalogForPrompt, normalizeMatches, type MatchResult } from "@/data/house-match";
-import { HOUSES } from "@/data/houses";
+import { mergeCatalog, type House } from "@/data/houses";
 import { createLovableAiGatewayRunIdFetch } from "./run-id.server";
 
 const GATEWAY_URL = "https://ai.gateway.lovable.dev/v1";
 const MODEL = "openai/gpt-6-astra";
 
-const houseIds = HOUSES.map((h) => h.id) as [string, ...string[]];
-
-const outputSchema = z.object({
+function outputSchemaFor(houses: House[]) {
+  const houseIds = houses.map((h) => h.id) as [string, ...string[]];
+  return z.object({
   summary: z.string().describe("1–2 предложения: как вы поняли запрос и что подобрали"),
   matches: z.array(
     z.object({
@@ -21,9 +21,10 @@ const outputSchema = z.object({
       caveats: z.array(z.string()).describe("0–2 честных оговорки: что не совпадает с запросом"),
     }),
   ),
-});
+  });
+}
 
-function instructions(today: string) {
+function instructions(today: string, houses: House[]) {
   return `Ты — менеджер сервиса «Загородом» по аренде домов и коттеджей в Москве и Подмосковье. Сегодня ${today}.
 Гость описывает своими словами, какой отдых ему нужен. Подбери из каталога ниже до ${MAX_MATCHES} самых подходящих домов и объясни, почему каждый подходит.
 
@@ -37,11 +38,11 @@ function instructions(today: string) {
 - Пиши по-русски, тепло и по делу, на «вы».
 
 Каталог:
-${catalogForPrompt(HOUSES)}`;
+${catalogForPrompt(houses)}`;
 }
 
 export type HouseMatchOutcome =
-  | { ok: true; result: MatchResult }
+  | { ok: true; result: MatchResult; houses: House[] }
   | { ok: false; error: string };
 
 function statusOf(error: unknown): number | undefined {
@@ -73,11 +74,13 @@ export async function matchHousesWithAi(
   }).format(new Date());
 
   try {
+    const { fetchApprovedHouses } = await import("@/lib/listings.server");
+    const houses = mergeCatalog(await fetchApprovedHouses());
     const result = streamText({
       model: provider.responses(MODEL),
-      instructions: instructions(today),
+      instructions: instructions(today, houses),
       messages: [{ role: "user", content: query }],
-      output: Output.object({ schema: outputSchema }),
+      output: Output.object({ schema: outputSchemaFor(houses) }),
       maxRetries: 0,
       ...(signal ? { abortSignal: signal } : {}),
       providerOptions: {
@@ -91,7 +94,9 @@ export async function matchHousesWithAi(
       },
     });
     const output = await result.output;
-    return { ok: true, result: normalizeMatches(output, HOUSES) };
+    const normalized = normalizeMatches(output, houses);
+    const shown = new Set(normalized.matches.map((m) => m.houseId));
+    return { ok: true, result: normalized, houses: houses.filter((h) => shown.has(h.id)) };
   } catch (error) {
     const status = statusOf(error);
     console.error("house match failed", { status, runId: runIdFetch.getRunId(), error });

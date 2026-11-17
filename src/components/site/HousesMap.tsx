@@ -85,7 +85,10 @@ export function HousesMap({
     markersRef.current = [];
 
     const bounds = new google.maps.LatLngBounds();
-    houses.forEach((house) => {
+    const placed = houses.filter(
+      (h): h is House & { lat: number; lng: number } => h.lat !== null && h.lng !== null,
+    );
+    placed.forEach((house) => {
       const marker = new google.maps.Marker({
         map,
         position: { lat: house.lat, lng: house.lng },
@@ -132,10 +135,10 @@ export function HousesMap({
       bounds.extend({ lat: house.lat, lng: house.lng });
     });
 
-    if (houses.length > 1) {
+    if (placed.length > 1) {
       map.fitBounds(bounds, 48);
-    } else if (houses.length === 1 && houses[0]) {
-      map.setCenter({ lat: houses[0].lat, lng: houses[0].lng });
+    } else if (placed.length === 1 && placed[0]) {
+      map.setCenter({ lat: placed[0].lat, lng: placed[0].lng });
       map.setZoom(zoom ?? 11);
     }
   }, [ready, houses, zoom]);

@@ -1,3 +1,4 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { ClientOnly, Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { ArrowLeft, BedDouble, CalendarDays, MapPin, Ruler, Star, Users } from "lucide-react";
 
@@ -8,11 +9,15 @@ import { HousesMap } from "@/components/site/HousesMap";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Button } from "@/components/ui/button";
-import { HOUSES, amenityLabel, formatPrice, getHouse, guestsWord } from "@/data/houses";
+import { amenityLabel, formatPrice, guestsWord } from "@/data/houses";
+import { catalogHouseQuery, catalogHousesQuery } from "@/lib/catalog-query";
 
 export const Route = createFileRoute("/houses/$id")({
-  loader: ({ params }) => {
-    const house = getHouse(params.id);
+  loader: async ({ context, params }) => {
+    const [house] = await Promise.all([
+      context.queryClient.ensureQueryData(catalogHouseQuery(params.id)),
+      context.queryClient.ensureQueryData(catalogHousesQuery),
+    ]);
     if (!house) throw notFound();
     return { house };
   },
@@ -58,7 +63,8 @@ function HouseNotFound() {
 
 function HousePage() {
   const { house } = Route.useLoaderData();
-  const similar = HOUSES.filter(
+  const { data: allHouses } = useSuspenseQuery(catalogHousesQuery);
+  const similar = allHouses.filter(
     (h) => h.id !== house.id && h.amenities.some((a) => house.amenities.includes(a)),
   ).slice(0, 3);
   const [main, ...rest] = house.images;
@@ -93,8 +99,14 @@ function HousePage() {
           </div>
           <p className="flex items-center gap-1.5 text-sm">
             <Star className="size-4 fill-primary text-primary" aria-hidden />
-            <span className="font-semibold">{house.rating.toFixed(1)}</span>
-            <span className="text-muted-foreground">· {house.reviews} отзывов</span>
+            {house.rating === null ? (
+              <span className="font-semibold">Новый дом</span>
+            ) : (
+              <>
+                <span className="font-semibold">{house.rating.toFixed(1)}</span>
+                <span className="text-muted-foreground">· {house.reviews} отзывов</span>
+              </>
+            )}
           </p>
         </div>
 
@@ -156,9 +168,11 @@ function HousePage() {
                 {house.distanceKm > 0 && `, ${house.distanceKm} км от МКАД`}. Точный адрес сообщим
                 после подтверждения брони.
               </p>
-              <ClientOnly fallback={<div className="mt-4 h-80 rounded-3xl bg-muted" />}>
-                <HousesMap houses={[house]} zoom={10} className="mt-4 h-80" />
-              </ClientOnly>
+              {house.lat !== null && house.lng !== null && (
+                <ClientOnly fallback={<div className="mt-4 h-80 rounded-3xl bg-muted" />}>
+                  <HousesMap houses={[house]} zoom={10} className="mt-4 h-80" />
+                </ClientOnly>
+              )}
             </section>
           </div>
 

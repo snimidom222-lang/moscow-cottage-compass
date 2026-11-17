@@ -16,12 +16,12 @@ describe("booking request rules", () => {
   });
 
   it("rejects a check-in date in the past", () => {
-    const r = checkBooking({ ...base, checkIn: "2026-11-15", checkOut: "2026-11-20" }, "2026-11-16");
+    const r = checkBooking({ ...base, checkIn: "2026-11-15", checkOut: "2026-11-20" }, "2026-11-16", house);
     expect(r.ok).toBe(false);
   });
 
   it("rejects check-out on or before check-in", () => {
-    const r = checkBooking({ ...base, checkIn: "2026-11-20", checkOut: "2026-11-20" }, "2026-11-16");
+    const r = checkBooking({ ...base, checkIn: "2026-11-20", checkOut: "2026-11-20" }, "2026-11-16", house);
     expect(r.ok).toBe(false);
   });
 
@@ -29,6 +29,7 @@ describe("booking request rules", () => {
     const short = checkBooking(
       { ...base, checkIn: "2026-11-20", checkOut: "2026-11-21" },
       "2026-11-16",
+      house,
     );
     expect(short.ok).toBe(false);
   });
@@ -37,12 +38,21 @@ describe("booking request rules", () => {
     const r = checkBooking(
       { ...base, guests: house.guests + 1, checkIn: "2026-11-20", checkOut: "2026-11-25" },
       "2026-11-16",
+      house,
     );
     expect(r.ok).toBe(false);
   });
 
   it("estimates the total as nights × price per night", () => {
-    const r = checkBooking({ ...base, checkIn: "2026-11-20", checkOut: "2026-11-25" }, "2026-11-16");
+    const r = checkBooking({ ...base, checkIn: "2026-11-20", checkOut: "2026-11-25" }, "2026-11-16", house);
     expect(r).toMatchObject({ ok: true, nights: 5, total: house.pricePerNight * 5 });
+  });
+
+  it("only allows nights the owner marked as free (check-out day may be busy)", () => {
+    const owned = { ...house, minNights: 1, availableDates: ["2026-11-20", "2026-11-21"] };
+    const ok = checkBooking({ ...base, checkIn: "2026-11-20", checkOut: "2026-11-22" }, "2026-11-16", owned);
+    expect(ok.ok).toBe(true);
+    const busy = checkBooking({ ...base, checkIn: "2026-11-21", checkOut: "2026-11-23" }, "2026-11-16", owned);
+    expect(busy.ok).toBe(false);
   });
 });

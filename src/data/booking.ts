@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { getHouse, type House } from "@/data/houses";
+import type { House } from "@/data/houses";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MOSCOW_OFFSET_MS = 3 * 60 * 60 * 1000;
@@ -55,13 +55,22 @@ export type BookingCheck =
   | { ok: true; house: House; nights: number; total: number }
   | { ok: false; error: string };
 
+/** Every night of a stay as YYYY-MM-DD: check-in day up to the day before check-out. */
+export function stayNights(checkIn: string, checkOut: string): string[] {
+  const n = nightsBetween(checkIn, checkOut);
+  const start = isoToUtc(checkIn);
+  return Array.from({ length: Math.max(0, n) }, (_, i) =>
+    new Date(start + i * DAY_MS).toISOString().slice(0, 10),
+  );
+}
+
 /** Business rules for a booking request, shared by the form and the server. */
 export function checkBooking(
   input: Pick<BookingRequestInput, "houseId" | "checkIn" | "checkOut" | "guests">,
   today: string,
+  house: House | undefined,
 ): BookingCheck {
-  const house = getHouse(input.houseId);
-  if (!house) return { ok: false, error: "Дом не найден" };
+  if (!house || house.id !== input.houseId) return { ok: false, error: "Дом не найден" };
   if (input.checkIn < today) return { ok: false, error: "Дата заезда уже прошла" };
   const nights = nightsBetween(input.checkIn, input.checkOut);
   if (nights < 1) return { ok: false, error: "Дата выезда должна быть позже даты заезда" };
@@ -74,6 +83,12 @@ export function checkBooking(
   }
   if (input.guests < 1 || input.guests > house.guests) {
     return { ok: false, error: `Дом вмещает до ${house.guests} гостей` };
+  }
+  if (house.availableDates) {
+    const free = new Set(house.availableDates);
+    if (!stayNights(input.checkIn, input.checkOut).every((d) => free.has(d))) {
+      return { ok: false, error: "Часть выбранных дат недоступна — выберите свободные дни" };
+    }
   }
   return { ok: true, house, nights, total: bookingTotal(house, nights) };
 }

@@ -21,9 +21,15 @@ export function HouseCard({ house }: { house: House }) {
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute left-3 top-3 flex items-center gap-1 rounded-full bg-card/90 px-2.5 py-1 text-xs font-medium backdrop-blur">
-          <Star className="size-3.5 fill-primary text-primary" aria-hidden />
-          {house.rating.toFixed(1)}
-          <span className="text-muted-foreground">· {house.reviews}</span>
+          {house.rating === null ? (
+            "Новый"
+          ) : (
+            <>
+              <Star className="size-3.5 fill-primary text-primary" aria-hidden />
+              {house.rating.toFixed(1)}
+              <span className="text-muted-foreground">· {house.reviews}</span>
+            </>
+          )}
         </div>
         <div className="absolute bottom-3 left-3 flex gap-1.5">
           {house.amenities.slice(0, 5).map((a) => (
