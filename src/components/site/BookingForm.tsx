@@ -142,14 +142,14 @@ export function BookingForm({ house }: { house: House }) {
                   : []),
               ]}
               excludeDisabled
-              defaultMonth={
-                freeDays && house.availableDates?.[0]
-                  ? new Date(
+              {...(freeDays && house.availableDates?.[0]
+                ? {
+                    defaultMonth: new Date(
                       (house.availableDates.find((d) => d >= moscowToday()) ?? house.availableDates[0]) +
                         "T00:00:00",
-                    )
-                  : undefined
-              }
+                    ),
+                  }
+                : {})}
               initialFocus
               className="pointer-events-auto p-3"
             />
