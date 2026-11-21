@@ -12,7 +12,36 @@ export const STATUS_LABELS: Record<ListingStatus, string> = {
 };
 
 export const MAX_PHOTOS = 10;
+export const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
+export const MAX_FREE_DAYS = 800;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** A generous box around Moscow and the Moscow region (up to ~300 km from MKAD). */
+export const REGION_BOUNDS = { latMin: 53, latMax: 58.5, lngMin: 33, lngMax: 42.5 } as const;
+const REGION_MESSAGE = "Точка должна быть в Москве или Подмосковье";
+
+const dayMs = 24 * 60 * 60 * 1000;
+const isoToUtc = (iso: string) => Date.parse(iso + "T00:00:00Z");
+const utcToIso = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+
+/** `days` consecutive dates starting at `fromIso`; `keep` filters by weekday (0 = Sunday). */
+export function datesFrom(fromIso: string, days: number, keep?: (weekday: number) => boolean): string[] {
+  const start = isoToUtc(fromIso);
+  const out: string[] = [];
+  for (let i = 0; i < days; i++) {
+    const ms = start + i * dayMs;
+    if (!keep || keep(new Date(ms).getUTCDay())) out.push(utcToIso(ms));
+  }
+  return out;
+}
+
+/** Friday and Saturday nights — the usual weekend stay. */
+export const isWeekendNight = (weekday: number) => weekday === 5 || weekday === 6;
+
+/** Sorted, de-duplicated union of free days. */
+export function mergeDates(a: readonly string[], b: readonly string[]): string[] {
+  return [...new Set([...a, ...b])].sort();
+}
 
 const int = (min: number, max: number, label: string) =>
   z
@@ -38,15 +67,22 @@ export const listingFormSchema = z.object({
     .trim()
     .min(30, "Опишите дом подробнее — от 30 символов")
     .max(3000, "Описание — до 3000 символов"),
-  lat: z.number().min(-90).max(90).nullable(),
-  lng: z.number().min(-180).max(180).nullable(),
+  lat: z
+    .number({ invalid_type_error: "Отметьте дом на карте или укажите широту" })
+    .min(REGION_BOUNDS.latMin, REGION_MESSAGE)
+    .max(REGION_BOUNDS.latMax, REGION_MESSAGE),
+  lng: z
+    .number({ invalid_type_error: "Отметьте дом на карте или укажите долготу" })
+    .min(REGION_BOUNDS.lngMin, REGION_MESSAGE)
+    .max(REGION_BOUNDS.lngMax, REGION_MESSAGE),
   photos: z
     .array(z.string().min(1))
     .min(1, "Добавьте хотя бы одно фото")
     .max(MAX_PHOTOS, `Не больше ${MAX_PHOTOS} фото`),
   availableDates: z
     .array(z.string().regex(ISO_DATE))
-    .min(1, "Отметьте в календаре хотя бы один свободный день"),
+    .min(1, "Отметьте в календаре хотя бы один свободный день")
+    .max(MAX_FREE_DAYS, `Не больше ${MAX_FREE_DAYS} свободных дней`),
 });
 
 export type ListingForm = z.infer<typeof listingFormSchema>;
