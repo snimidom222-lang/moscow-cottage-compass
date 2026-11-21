@@ -10,7 +10,7 @@ export function SiteFooter() {
         <div>
           <div className="flex items-center gap-2">
             <TreePine className="size-6" aria-hidden />
-            <span className="font-display text-3xl">Загородом</span>
+            <span className="font-display text-3xl">СнимиДом</span>
           </div>
           <p className="mt-3 max-w-xs text-sm opacity-80">
             Аренда домов и коттеджей в Москве и Московской области для отдыха, праздников и
