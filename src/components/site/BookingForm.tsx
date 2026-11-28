@@ -20,7 +20,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { bookingRequestSchema, checkBooking, moscowToday, nightsBetween } from "@/data/booking";
+import { bookingBreakdown, bookingRequestSchema, checkBooking, moscowToday, nightsBetween } from "@/data/booking";
 import { formatPrice, guestsWord, type House } from "@/data/houses";
 import { submitBookingRequest } from "@/lib/booking.functions";
 import { cn } from "@/lib/utils";
@@ -48,6 +48,7 @@ export function BookingForm({ house }: { house: House }) {
   const checkIn = range?.from ? toIso(range.from) : "";
   const checkOut = range?.to ? toIso(range.to) : "";
   const nights = checkIn && checkOut ? nightsBetween(checkIn, checkOut) : 0;
+  const pricing = nights > 0 ? bookingBreakdown(house, checkIn, checkOut) : null;
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -234,12 +235,24 @@ export function BookingForm({ house }: { house: House }) {
         />
       </div>
 
-      {nights > 0 && (
-        <div className="flex items-baseline justify-between border-t pt-3 text-sm">
-          <span className="text-muted-foreground">
-            {formatPrice(house.pricePerNight)} × {nights} {nightsWord(nights)}
-          </span>
-          <span className="text-base font-semibold">{formatPrice(house.pricePerNight * nights)}</span>
+      {pricing && (
+        <div className="space-y-2 border-t pt-3 text-sm">
+          {pricing.weekdayNights > 0 && (
+            <div className="flex flex-wrap justify-between gap-2 text-muted-foreground">
+              <span>Обычная цена · {pricing.weekdayNights} {nightsWord(pricing.weekdayNights)}</span>
+              <span>{formatPrice(house.pricePerNight)} / сутки</span>
+            </div>
+          )}
+          {pricing.weekendNights > 0 && (
+            <div className="flex flex-wrap justify-between gap-2 text-muted-foreground">
+              <span>Выходные · {pricing.weekendNights} {nightsWord(pricing.weekendNights)}</span>
+              <span>{formatPrice(pricing.weekendRate)} / сутки</span>
+            </div>
+          )}
+          <div className="flex items-baseline justify-between gap-2">
+            <span>Итого за {nights} {nightsWord(nights)}</span>
+            <span className="text-base font-semibold">{formatPrice(pricing.total)}</span>
+          </div>
         </div>
       )}
 

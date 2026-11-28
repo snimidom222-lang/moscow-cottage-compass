@@ -46,6 +46,7 @@ export function catalogForPrompt(houses: House[]): string {
         `название: ${h.title}`,
         `место: ${h.town}, ${h.direction}, ${h.distanceKm === 0 ? "в Москве" : `${h.distanceKm} км от МКАД`}`,
         `цена: ${h.pricePerNight} ₽ за сутки, минимум ${h.minNights} сут.`,
+        `цена выходных (ночи пятницы и субботы, выезд в воскресенье): ${h.weekendPricePerNight ?? h.pricePerNight} ₽ за сутки`,
         `вместимость: до ${h.guests} гостей, спален ${h.bedrooms}, ${h.areaM2} м²`,
         h.rating === null ? "рейтинг: новый дом, отзывов пока нет" : `рейтинг: ${h.rating} (${h.reviews} отзывов)`,
         ...(h.availableDates

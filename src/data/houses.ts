@@ -51,6 +51,7 @@ export interface House {
   /** Kilometres from MKAD; 0 means inside Moscow. */
   distanceKm: number;
   pricePerNight: number;
+  weekendPricePerNight?: number | null;
   guests: number;
   bedrooms: number;
   areaM2: number;

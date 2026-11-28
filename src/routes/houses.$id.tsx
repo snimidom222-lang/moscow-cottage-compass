@@ -183,6 +183,9 @@ function HousePage() {
                 {formatPrice(house.pricePerNight)}
                 <span className="font-sans text-base text-muted-foreground"> / сутки</span>
               </p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Выходные (пт–вс): {formatPrice(house.weekendPricePerNight ?? house.pricePerNight)} / сутки
+              </p>
               <ul className="mt-4 space-y-2 text-sm">
                 <li className="flex items-center gap-2">
                   <CalendarDays className="size-4 text-primary" aria-hidden />

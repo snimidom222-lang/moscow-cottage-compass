@@ -17,7 +17,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 
 type FieldKey = keyof ListingFormValues;
-type NumberKey = "distanceKm" | "pricePerNight" | "guests" | "bedrooms" | "areaM2" | "minNights" | "lat" | "lng";
+type NumberKey = "distanceKm" | "pricePerNight" | "weekendPricePerNight" | "guests" | "bedrooms" | "areaM2" | "minNights" | "lat" | "lng";
 
 const toNumber = (s: string) => {
   const t = s.replace(/\s/g, "").replace(",", ".");
@@ -82,6 +82,7 @@ export function ListingForm({
   const [nums, setNums] = useState<Record<NumberKey, string>>({
     distanceKm: initial ? String(initial.distance_km) : "",
     pricePerNight: initial ? String(initial.price_per_night) : "",
+    weekendPricePerNight: initial?.weekend_price_per_night != null ? String(initial.weekend_price_per_night) : "",
     guests: initial ? String(initial.guests) : "",
     bedrooms: initial ? String(initial.bedrooms) : "",
     areaM2: initial ? String(initial.area_m2) : "",
@@ -116,6 +117,7 @@ export function ListingForm({
       direction,
       distanceKm: toNumber(nums.distanceKm),
       pricePerNight: toNumber(nums.pricePerNight),
+      weekendPricePerNight: nums.weekendPricePerNight.trim() ? toNumber(nums.weekendPricePerNight) : null,
       guests: toNumber(nums.guests),
       bedrooms: toNumber(nums.bedrooms),
       areaM2: toNumber(nums.areaM2),
@@ -213,6 +215,10 @@ export function ListingForm({
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <Field id="listing-pricePerNight" label="Цена за сутки, ₽" error={errors.pricePerNight}>
             <Input {...num("pricePerNight")} placeholder="25 000" />
+          </Field>
+          <Field id="listing-weekendPricePerNight" label="Выходные, ₽ / сутки" error={errors.weekendPricePerNight}>
+            <Input {...num("weekendPricePerNight")} placeholder="Как обычная цена" />
+            <p className="text-sm text-muted-foreground">С пятницы по воскресенье: ночи пятницы и субботы. Необязательно.</p>
           </Field>
           <Field id="listing-guests" label="Гостей, до" error={errors.guests}>
             <Input {...num("guests")} placeholder="10" />

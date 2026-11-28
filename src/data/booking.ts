@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import type { House } from "@/data/houses";
+import { isWeekendNight } from "@/data/listing";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MOSCOW_OFFSET_MS = 3 * 60 * 60 * 1000;
@@ -21,8 +22,29 @@ export function nightsBetween(checkIn: string, checkOut: string): number {
   return Math.round((isoToUtc(checkOut) - isoToUtc(checkIn)) / DAY_MS);
 }
 
-export function bookingTotal(house: Pick<House, "pricePerNight">, nights: number): number {
-  return house.pricePerNight * nights;
+export function bookingBreakdown(
+  house: Pick<House, "pricePerNight" | "weekendPricePerNight">,
+  checkIn: string,
+  checkOut: string,
+) {
+  const dates = stayNights(checkIn, checkOut);
+  const weekendNights = dates.filter((date) => isWeekendNight(new Date(isoToUtc(date)).getUTCDay())).length;
+  const weekdayNights = dates.length - weekendNights;
+  const weekendRate = house.weekendPricePerNight ?? house.pricePerNight;
+  return {
+    weekdayNights,
+    weekendNights,
+    weekendRate,
+    total: weekdayNights * house.pricePerNight + weekendNights * weekendRate,
+  };
+}
+
+export function bookingTotal(
+  house: Pick<House, "pricePerNight" | "weekendPricePerNight">,
+  checkIn: string,
+  checkOut: string,
+): number {
+  return bookingBreakdown(house, checkIn, checkOut).total;
 }
 
 export const bookingRequestSchema = z.object({
@@ -90,5 +112,5 @@ export function checkBooking(
       return { ok: false, error: "Часть выбранных дат недоступна — выберите свободные дни" };
     }
   }
-  return { ok: true, house, nights, total: bookingTotal(house, nights) };
+  return { ok: true, house, nights, total: bookingTotal(house, input.checkIn, input.checkOut) };
 }

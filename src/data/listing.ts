@@ -57,6 +57,7 @@ export const listingFormSchema = z.object({
   direction: z.enum(DIRECTIONS, { errorMap: () => ({ message: "Выберите направление" }) }),
   distanceKm: int(0, 300, "расстояние от МКАД"),
   pricePerNight: int(1000, 1_000_000, "цену за сутки"),
+  weekendPricePerNight: int(1000, 1_000_000, "цену выходных").nullable().optional(),
   guests: int(1, 100, "число гостей"),
   bedrooms: int(0, 50, "число спален"),
   areaM2: int(10, 5000, "площадь"),
@@ -94,6 +95,7 @@ export interface ListingRow {
   direction: string;
   distance_km: number;
   price_per_night: number;
+  weekend_price_per_night?: number | null;
   guests: number;
   bedrooms: number;
   area_m2: number;
@@ -113,6 +115,7 @@ export function formToRow(f: ListingForm) {
     direction: f.direction,
     distance_km: f.distanceKm,
     price_per_night: f.pricePerNight,
+    weekend_price_per_night: f.weekendPricePerNight ?? null,
     guests: f.guests,
     bedrooms: f.bedrooms,
     area_m2: f.areaM2,
@@ -138,6 +141,7 @@ export function listingToHouse(row: ListingRow, photoUrls: string[]): House {
     direction,
     distanceKm: row.distance_km,
     pricePerNight: row.price_per_night,
+    weekendPricePerNight: row.weekend_price_per_night ?? null,
     guests: row.guests,
     bedrooms: row.bedrooms,
     areaM2: row.area_m2,

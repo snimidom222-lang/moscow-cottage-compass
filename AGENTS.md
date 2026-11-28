@@ -34,6 +34,7 @@ use the editor.
 - Mount the single AuthProvider inside the root QueryClientProvider so sign-in state hydrates and redirects can complete.
 - Listings live as static data in `src/data/houses.ts`; filtering logic (`filterHouses`) is pure and covered by `src/data/houses.test.ts` — keeps listings editable without a database.
 - Booking requests: rules live in `src/data/booking.ts` (shared by form and server, tested), the `submitBookingRequest` server fn re-checks them and inserts into `booking_requests` via the publishable client under an insert-only anon policy — visitors can never read requests back.
+- Optional weekend rates flow through listing data; date-based pricing and its breakdown live in `src/data/booking.ts` and are shared by the UI and server to prevent mismatched totals.
 - Catalog filters are stored in URL search params parsed by `src/data/catalog-search.ts`, so filtered views are shareable links.
 - Maps use Google Maps JS via the Lovable-managed connector, loaded once by `src/lib/google-maps.ts` and rendered only inside `<ClientOnly>`.
 - Vite `optimizeDeps.include` lists the UI packages the app imports (radix, lucide, cva); add new ones there so mid-session re-optimization never serves a duplicate React.

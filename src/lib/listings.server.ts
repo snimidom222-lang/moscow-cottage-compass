@@ -7,7 +7,7 @@ import type { Database } from "@/integrations/supabase/types";
 export const PHOTO_BUCKET = "house-photos";
 const PHOTO_URL_TTL_S = 60 * 60 * 24;
 const COLUMNS =
-  "id, title, town, direction, distance_km, price_per_night, guests, bedrooms, area_m2, min_nights, amenities, description, lat, lng, photos, available_dates";
+  "id, title, town, direction, distance_km, price_per_night, weekend_price_per_night, guests, bedrooms, area_m2, min_nights, amenities, description, lat, lng, photos, available_dates";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** Visitor-level client: RLS only exposes approved houses and their photos. */

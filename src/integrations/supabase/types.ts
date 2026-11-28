@@ -88,6 +88,7 @@ export type Database = {
           title: string
           town: string
           updated_at: string
+          weekend_price_per_night: number | null
         }
         Insert: {
           amenities?: string[]
@@ -111,6 +112,7 @@ export type Database = {
           title: string
           town: string
           updated_at?: string
+          weekend_price_per_night?: number | null
         }
         Update: {
           amenities?: string[]
@@ -134,6 +136,7 @@ export type Database = {
           title?: string
           town?: string
           updated_at?: string
+          weekend_price_per_night?: number | null
         }
         Relationships: [
           {

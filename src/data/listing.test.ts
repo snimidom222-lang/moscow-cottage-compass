@@ -29,6 +29,13 @@ const valid: ListingForm = {
 };
 
 describe("owner house form", () => {
+  it("preserves the optional weekend price when saving and reading a house", () => {
+    const row = formToRow({ ...valid, weekendPricePerNight: 25000 });
+    expect(row.weekend_price_per_night).toBe(25000);
+    expect(listingToHouse({ id: "weekend", ...row }, []).weekendPricePerNight).toBe(25000);
+    expect(formToRow(valid).weekend_price_per_night).toBeNull();
+  });
+
   it("requires a price, guest count, at least one photo and one free day", () => {
     expect(listingFormSchema.safeParse(valid).success).toBe(true);
     expect(listingFormSchema.safeParse({ ...valid, pricePerNight: Number.NaN }).success).toBe(false);

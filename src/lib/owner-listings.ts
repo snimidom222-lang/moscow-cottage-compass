@@ -13,7 +13,7 @@ export interface OwnerListing extends ListingRow {
 }
 
 const COLUMNS =
-  "id, status, moderation_note, updated_at, title, town, direction, distance_km, price_per_night, guests, bedrooms, area_m2, min_nights, amenities, description, lat, lng, photos, available_dates";
+  "id, status, moderation_note, updated_at, title, town, direction, distance_km, price_per_night, weekend_price_per_night, guests, bedrooms, area_m2, min_nights, amenities, description, lat, lng, photos, available_dates";
 
 export const myListingsQuery = (userId: string) =>
   queryOptions({
