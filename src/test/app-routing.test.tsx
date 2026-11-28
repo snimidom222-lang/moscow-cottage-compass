@@ -14,4 +14,21 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("keeps the public home distinct from the owner's protected page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/").at(-1)?.routeId).toBe("/");
+    expect(router.matchRoutes("/owner").map((match) => match.routeId)).toEqual([
+      rootRouteId,
+      "/_authenticated",
+      "/_authenticated/owner",
+    ]);
+  });
+
+  it("matches the sign-in route and preserves its redirect destination", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const match = router.matchRoutes("/auth", { redirect: "/owner" }).at(-1);
+    expect(match?.routeId).toBe("/auth");
+    expect(match?.search).toMatchObject({ redirect: "/owner" });
+  });
 });

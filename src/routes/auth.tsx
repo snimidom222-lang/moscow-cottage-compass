@@ -72,7 +72,7 @@ function AuthPage() {
   useEffect(() => {
     if (!ready || !user) return;
     const dest = safeRedirect(search.redirect ?? takeRememberedRedirect());
-    router.history.replace(dest);
+    void router.navigate({ href: dest, replace: true });
   }, [ready, user, search.redirect, router]);
 
   const onSubmit = async (e: FormEvent) => {

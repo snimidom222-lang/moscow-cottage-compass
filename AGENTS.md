@@ -30,6 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Keep the public home at `/` and the owner form at `/owner` under the managed `_authenticated` layout; a named child prevents the empty pathless layout from colliding with the home route.
+- Mount the single AuthProvider inside the root QueryClientProvider so sign-in state hydrates and redirects can complete.
 - Listings live as static data in `src/data/houses.ts`; filtering logic (`filterHouses`) is pure and covered by `src/data/houses.test.ts` — keeps listings editable without a database.
 - Booking requests: rules live in `src/data/booking.ts` (shared by form and server, tested), the `submitBookingRequest` server fn re-checks them and inserts into `booking_requests` via the publishable client under an insert-only anon policy — visitors can never read requests back.
 - Catalog filters are stored in URL search params parsed by `src/data/catalog-search.ts`, so filtered views are shareable links.
