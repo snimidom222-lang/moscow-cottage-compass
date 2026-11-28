@@ -68,6 +68,7 @@ function CatalogPage() {
   if (search.guests) chips.push({ label: `от ${search.guests} гостей`, clear: { guests: undefined } });
   if (search.price) chips.push({ label: `до ${formatPrice(search.price)}`, clear: { price: undefined } });
   if (search.direction) chips.push({ label: search.direction, clear: { direction: undefined } });
+  if (search.side) chips.push({ label: search.side, clear: { side: undefined } });
   search.amenities?.forEach((a) =>
     chips.push({
       label: amenityLabel(a),
@@ -202,7 +203,7 @@ function CatalogPage() {
                 <Button
                   className="mt-6"
                   onClick={() =>
-                    update({ guests: undefined, price: undefined, amenities: undefined, direction: undefined })
+                    update({ guests: undefined, price: undefined, amenities: undefined, direction: undefined, side: undefined })
                   }
                 >
                   Сбросить фильтры

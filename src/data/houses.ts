@@ -43,6 +43,30 @@ export const DIRECTIONS = [
 
 export type Direction = (typeof DIRECTIONS)[number];
 
+/** Sides of the world that group highways; "Москва" belongs to none. */
+export const SIDES = ["Север", "Северо-запад", "Запад", "Юго-запад", "Юг", "Восток"] as const;
+export type Side = (typeof SIDES)[number];
+
+export const DIRECTION_SIDE: Record<Exclude<Direction, "Москва">, Side> = {
+  "Дмитровское шоссе": "Север",
+  "Ярославское шоссе": "Север",
+  "Ленинградское шоссе": "Северо-запад",
+  "Новорижское шоссе": "Запад",
+  "Рублёво-Успенское шоссе": "Запад",
+  "Минское шоссе": "Запад",
+  "Калужское шоссе": "Юго-запад",
+  "Симферопольское шоссе": "Юг",
+  "Новорязанское шоссе": "Восток",
+};
+
+export function directionSide(d: Direction): Side | null {
+  return d === "Москва" ? null : DIRECTION_SIDE[d];
+}
+
+export function directionsOfSide(side: Side): Direction[] {
+  return DIRECTIONS.filter((d) => directionSide(d) === side);
+}
+
 export interface House {
   id: string;
   title: string;
@@ -327,6 +351,7 @@ export interface HouseFilters {
   price?: number | undefined;
   amenities?: AmenityKey[] | undefined;
   direction?: Direction | undefined;
+  side?: Side | undefined;
   sort?: SortKey | undefined;
 }
 
@@ -337,6 +362,7 @@ export function filterHouses(houses: House[], f: HouseFilters): House[] {
     if (f.guests && h.guests < f.guests) return false;
     if (f.price && h.pricePerNight > f.price) return false;
     if (f.direction && h.direction !== f.direction) return false;
+    if (f.side && directionSide(h.direction) !== f.side) return false;
     if (f.amenities?.length && !f.amenities.every((a) => h.amenities.includes(a))) return false;
     return true;
   });

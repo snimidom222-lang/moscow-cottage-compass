@@ -1,10 +1,11 @@
-import { AMENITY_KEYS, DIRECTIONS, type AmenityKey, type Direction, type SortKey } from "@/data/houses";
+import { AMENITY_KEYS, DIRECTIONS, SIDES, type AmenityKey, type Direction, type Side, type SortKey } from "@/data/houses";
 
 export interface CatalogSearch {
   guests?: number | undefined;
   price?: number | undefined;
   amenities?: AmenityKey[] | undefined;
   direction?: Direction | undefined;
+  side?: Side | undefined;
   sort?: SortKey | undefined;
   view?: "list" | "map" | undefined;
 }
@@ -33,6 +34,7 @@ export function parseCatalogSearch(raw: Record<string, unknown>): CatalogSearch 
     price: toPositiveInt(raw["price"]),
     amenities: amenities.length ? amenities : undefined,
     direction,
+    side: SIDES.find((x) => x === raw["side"]),
     sort,
     view,
   };

@@ -20,6 +20,16 @@ describe("filterHouses", () => {
     expect(result.map((h) => h.id).sort()).toEqual(["a-frame-na-ruze", "lesnoi-dom-chekhov"]);
   });
 
+  it("filters by side of the world, including all its highways", () => {
+    const result = filterHouses(HOUSES, { side: "Запад" });
+    expect(result.length).toBeGreaterThan(0);
+    expect(
+      result.every((h) =>
+        ["Новорижское шоссе", "Рублёво-Успенское шоссе", "Минское шоссе"].includes(h.direction),
+      ),
+    ).toBe(true);
+  });
+
   it("sorts by price ascending", () => {
     const prices = filterHouses(HOUSES, { sort: "price-asc" }).map((h) => h.pricePerNight);
     expect(prices).toEqual([...prices].sort((a, b) => a - b));

@@ -6,7 +6,9 @@ import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
@@ -14,13 +16,15 @@ import { Slider } from "@/components/ui/slider";
 import type { CatalogSearch } from "@/data/catalog-search";
 import {
   AMENITIES,
-  DIRECTIONS,
   PRICE_MAX,
   PRICE_MIN,
+  SIDES,
+  directionsOfSide,
   formatPrice,
   guestsWord,
   type AmenityKey,
   type Direction,
+  type Side,
 } from "@/data/houses";
 import { cn } from "@/lib/utils";
 
@@ -44,7 +48,7 @@ export function CatalogFilters({
   };
 
   const hasFilters =
-    !!search.guests || !!search.price || selected.length > 0 || !!search.direction;
+    !!search.guests || !!search.price || selected.length > 0 || !!search.direction || !!search.side;
 
   return (
     <div className="flex flex-col gap-8">
@@ -151,20 +155,32 @@ export function CatalogFilters({
           Направление
         </h3>
         <Select
-          value={search.direction ?? ANY_DIRECTION}
-          onValueChange={(v) =>
-            onChange({ direction: v === ANY_DIRECTION ? undefined : (v as Direction) })
-          }
+          value={search.direction ?? (search.side ? `side:${search.side}` : ANY_DIRECTION)}
+          onValueChange={(v) => {
+            if (v === ANY_DIRECTION) onChange({ direction: undefined, side: undefined });
+            else if (v.startsWith("side:"))
+              onChange({ direction: undefined, side: v.slice(5) as Side });
+            else onChange({ direction: v as Direction, side: undefined });
+          }}
         >
           <SelectTrigger className="mt-3 h-11 w-full rounded-2xl bg-card">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value={ANY_DIRECTION}>Все направления</SelectItem>
-            {DIRECTIONS.map((d) => (
-              <SelectItem key={d} value={d}>
-                {d}
-              </SelectItem>
+            <SelectItem value="Москва">Москва</SelectItem>
+            {SIDES.map((side) => (
+              <SelectGroup key={side}>
+                <SelectLabel className="pt-3">{side}</SelectLabel>
+                <SelectItem value={`side:${side}`} className="font-medium">
+                  Всё направление: {side.toLowerCase()}
+                </SelectItem>
+                {directionsOfSide(side).map((d) => (
+                  <SelectItem key={d} value={d} className="pl-6">
+                    {d}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
             ))}
           </SelectContent>
         </Select>
@@ -174,7 +190,7 @@ export function CatalogFilters({
         <Button
           variant="outline"
           onClick={() =>
-            onChange({ guests: undefined, price: undefined, amenities: undefined, direction: undefined })
+            onChange({ guests: undefined, price: undefined, amenities: undefined, direction: undefined, side: undefined })
           }
         >
           <RotateCcw /> Сбросить фильтры
