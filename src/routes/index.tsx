@@ -21,6 +21,7 @@ import {
   AMENITY_IMAGES,
   HOUSES,
   filterHouses,
+  formatPrice,
   type AmenityKey,
 } from "@/data/houses";
 
@@ -46,12 +47,14 @@ export const Route = createFileRoute("/")({
 });
 
 const GUEST_OPTIONS = [2, 4, 6, 8, 10, 15, 20, 30];
+const BUDGET_OPTIONS = [15000, 20000, 30000, 50000, 70000];
 const ANY = "any";
 
 function HeroSearch() {
   const navigate = useNavigate();
   const [guests, setGuests] = useState<string>(ANY);
   const [amenity, setAmenity] = useState<string>(ANY);
+  const [budget, setBudget] = useState<string>(ANY);
 
   return (
     <form
@@ -62,10 +65,11 @@ function HeroSearch() {
           search: {
             guests: guests === ANY ? undefined : Number(guests),
             amenities: amenity === ANY ? undefined : [amenity as AmenityKey],
+            price: budget === ANY ? undefined : Number(budget),
           },
         });
       }}
-      className="grid w-full gap-2 rounded-3xl bg-card p-2 text-foreground shadow-lift sm:grid-cols-[1fr_1fr_auto]"
+      className="grid w-full gap-2 rounded-3xl bg-card p-2 text-foreground shadow-lift sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]"
     >
       <label className="flex flex-col rounded-2xl px-4 py-2 transition-colors hover:bg-muted">
         <span className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
@@ -98,6 +102,24 @@ function HeroSearch() {
             {AMENITIES.map((a) => (
               <SelectItem key={a.key} value={a.key}>
                 {a.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </label>
+      <label className="flex flex-col rounded-2xl px-4 py-2 transition-colors hover:bg-muted">
+        <span className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+          Бюджет до
+        </span>
+        <Select value={budget} onValueChange={setBudget}>
+          <SelectTrigger className="h-8 border-0 p-0 text-base shadow-none focus:ring-0">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={ANY}>Любой</SelectItem>
+            {BUDGET_OPTIONS.map((p) => (
+              <SelectItem key={p} value={String(p)}>
+                {formatPrice(p)}
               </SelectItem>
             ))}
           </SelectContent>
@@ -189,7 +211,7 @@ function Index() {
           <p className="animate-rise mt-5 max-w-xl text-base opacity-90 [animation-delay:200ms] md:text-lg">
             Баня, бассейн, бильярд и банкетный зал — подберите дом под свою компанию.
           </p>
-          <div className="animate-rise mt-8 max-w-3xl [animation-delay:300ms]">
+          <div className="animate-rise mt-8 max-w-4xl [animation-delay:300ms]">
             <HeroSearch />
           </div>
         </div>
