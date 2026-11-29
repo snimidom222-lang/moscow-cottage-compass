@@ -34,6 +34,11 @@ describe("filterHouses", () => {
     const prices = filterHouses(HOUSES, { sort: "price-asc" }).map((h) => h.pricePerNight);
     expect(prices).toEqual([...prices].sort((a, b) => a - b));
   });
+
+  it("narrows a side to its selected highway", () => {
+    const search = parseCatalogSearch({ side: "Запад", direction: "Минское шоссе" });
+    expect(filterHouses(HOUSES, search).map((h) => h.id)).toEqual(["a-frame-na-ruze"]);
+  });
 });
 
 describe("parseCatalogSearch", () => {

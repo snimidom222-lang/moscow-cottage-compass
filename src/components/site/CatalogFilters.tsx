@@ -6,9 +6,7 @@ import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
-  SelectGroup,
   SelectItem,
-  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
@@ -16,9 +14,11 @@ import { Slider } from "@/components/ui/slider";
 import type { CatalogSearch } from "@/data/catalog-search";
 import {
   AMENITIES,
+  DIRECTIONS,
   PRICE_MAX,
   PRICE_MIN,
   SIDES,
+  directionSide,
   directionsOfSide,
   formatPrice,
   guestsWord,
@@ -155,32 +155,44 @@ export function CatalogFilters({
           Направление
         </h3>
         <Select
-          value={search.direction ?? (search.side ? `side:${search.side}` : ANY_DIRECTION)}
+          value={search.side ?? ANY_DIRECTION}
           onValueChange={(v) => {
-            if (v === ANY_DIRECTION) onChange({ direction: undefined, side: undefined });
-            else if (v.startsWith("side:"))
-              onChange({ direction: undefined, side: v.slice(5) as Side });
-            else onChange({ direction: v as Direction, side: undefined });
+            const side = v === ANY_DIRECTION ? undefined : (v as Side);
+            onChange({
+              side,
+              direction: !side || (search.direction && directionSide(search.direction) === side)
+                ? search.direction
+                : undefined,
+            });
           }}
         >
-          <SelectTrigger className="mt-3 h-11 w-full rounded-2xl bg-card">
+          <SelectTrigger className="mt-3 h-11 w-full rounded-2xl bg-card" aria-label="Направление">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value={ANY_DIRECTION}>Все направления</SelectItem>
-            <SelectItem value="Москва">Москва</SelectItem>
             {SIDES.map((side) => (
-              <SelectGroup key={side}>
-                <SelectLabel className="pt-3">{side}</SelectLabel>
-                <SelectItem value={`side:${side}`} className="font-medium">
-                  Всё направление: {side.toLowerCase()}
-                </SelectItem>
-                {directionsOfSide(side).map((d) => (
-                  <SelectItem key={d} value={d} className="pl-6">
-                    {d}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
+              <SelectItem key={side} value={side}>{side}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </section>
+
+      <section>
+        <h3 className="font-sans text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+          Шоссе
+        </h3>
+        <Select
+          value={search.direction ?? ANY_DIRECTION}
+          onValueChange={(v) => onChange({ direction: v === ANY_DIRECTION ? undefined : (v as Direction) })}
+        >
+          <SelectTrigger className="mt-3 h-11 w-full rounded-2xl bg-card" aria-label="Шоссе">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={ANY_DIRECTION}>Все шоссе</SelectItem>
+            {(search.side ? directionsOfSide(search.side) : DIRECTIONS).map((d) => (
+              <SelectItem key={d} value={d}>{d}</SelectItem>
             ))}
           </SelectContent>
         </Select>
