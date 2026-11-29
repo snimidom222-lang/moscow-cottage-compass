@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ClientOnly, Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { ArrowLeft, BedDouble, CalendarDays, MapPin, Ruler, Star, Users } from "lucide-react";
+import { ArrowLeft, BedDouble, MapPin, Ruler, Star, Users } from "lucide-react";
 
 import { AmenityIcon } from "@/components/site/AmenityIcon";
 import { BookingForm } from "@/components/site/BookingForm";
@@ -181,16 +181,12 @@ function HousePage() {
               <p className="text-sm text-muted-foreground">Стоимость</p>
               <p className="mt-1 font-display text-4xl">
                 {formatPrice(house.pricePerNight)}
-                <span className="font-sans text-base text-muted-foreground"> / сутки</span>
+                <span className="font-sans text-base text-muted-foreground"> / сутки · будни</span>
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
-                Выходные (пт–вс): {formatPrice(house.weekendPricePerNight ?? house.pricePerNight)} / сутки
+                Выходные (пт–вс): {formatPrice(house.weekendPricePerNight ?? house.pricePerNight)}
               </p>
               <ul className="mt-4 space-y-2 text-sm">
-                <li className="flex items-center gap-2">
-                  <CalendarDays className="size-4 text-primary" aria-hidden />
-                  Минимум {house.minNights} {house.minNights === 1 ? "сутки" : "суток"}
-                </li>
                 <li className="flex items-center gap-2">
                   <Users className="size-4 text-primary" aria-hidden />
                   До {house.guests} {guestsWord(house.guests)}

@@ -154,10 +154,11 @@ export function BookingForm({ house }: { house: House }) {
               initialFocus
               className="pointer-events-auto p-3"
             />
-            <p className="border-t px-4 py-2 text-xs text-muted-foreground">
-              Минимум {house.minNights} {nightsWord(house.minNights)}
-              {freeDays && " · доступны только свободные даты"}
-            </p>
+            {freeDays && (
+              <p className="border-t px-4 py-2 text-xs text-muted-foreground">
+                Доступны только свободные даты
+              </p>
+            )}
           </PopoverContent>
         </Popover>
       </div>
@@ -246,7 +247,7 @@ export function BookingForm({ house }: { house: House }) {
           {pricing.weekendNights > 0 && (
             <div className="flex flex-wrap justify-between gap-2 text-muted-foreground">
               <span>Выходные · {pricing.weekendNights} {nightsWord(pricing.weekendNights)}</span>
-              <span>{formatPrice(pricing.weekendRate)} / сутки</span>
+              <span>{formatPrice(pricing.weekendRate)}</span>
             </div>
           )}
           <div className="flex items-baseline justify-between gap-2">

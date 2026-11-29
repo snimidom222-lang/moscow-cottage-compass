@@ -70,7 +70,7 @@ export function HouseCard({ house }: { house: House }) {
           <span className="text-lg font-semibold text-foreground">
             {formatPrice(house.pricePerNight)}
           </span>
-          <span className="text-sm text-muted-foreground">за сутки</span>
+          <span className="text-sm text-muted-foreground">за сутки · будни</span>
         </div>
       </div>
     </Link>
