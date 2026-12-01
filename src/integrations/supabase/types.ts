@@ -31,6 +31,7 @@ export type Database = {
           phone: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           check_in: string
           check_out: string
@@ -90,6 +91,7 @@ export type Database = {
           updated_at: string
           weekend_price_per_night: number | null
         }
+        ComputedFields: never
         Insert: {
           amenities?: string[]
           area_m2: number
@@ -156,6 +158,7 @@ export type Database = {
           phone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
@@ -178,6 +181,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]

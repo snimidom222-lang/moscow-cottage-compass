@@ -28,7 +28,9 @@ export function createPublicClient() {
 }
 
 async function toHouses(rows: ListingRow[]): Promise<House[]> {
-  const supabase = createPublicClient();
+  // Rows come from the visitor client, so only approved houses reach here; their photos are
+  // signed with the server-only admin client because the bucket has no public read rule.
+  const { supabaseAdmin: supabase } = await import("@/integrations/supabase/client.server");
   const paths = rows.flatMap((r) => r.photos);
   const urls = new Map<string, string>();
   if (paths.length) {
