@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
+import { MyListings } from "@/components/owner/MyListings";
 import { ListingForm } from "@/components/owner/ListingForm";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Button } from "@/components/ui/button";
@@ -23,11 +25,13 @@ export const Route = createFileRoute("/_authenticated/owner")({
 function OwnerPage() {
   const { user } = Route.useRouteContext();
   const [saved, setSaved] = useState(false);
+  const queryClient = useQueryClient();
 
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
       <main className="container-page py-10 md:py-14">
+        <MyListings userId={user.id} />
         <h1 className="mb-8 text-4xl">Добавить дом</h1>
         {saved ? (
           <section role="status" className="space-y-4">
@@ -36,7 +40,10 @@ function OwnerPage() {
             <Button onClick={() => setSaved(false)}>Добавить ещё один дом</Button>
           </section>
         ) : (
-          <ListingForm userId={user.id} onSaved={() => setSaved(true)} />
+          <ListingForm userId={user.id} onSaved={() => {
+            setSaved(true);
+            void queryClient.invalidateQueries({ queryKey: ["owner", user.id, "listings"] });
+          }} />
         )}
       </main>
     </div>
