@@ -24,7 +24,7 @@ export function MyListings({ userId }: { userId: string }) {
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {listings.map((l) => {
           const cover = l.photos[0] ? urls[l.photos[0]] : undefined;
-          const status = STATUS[l.status] ?? STATUS.pending!;
+          const status = STATUS[l.status] ?? STATUS["pending"]!;
           return (
             <li key={l.id} className="overflow-hidden rounded-3xl bg-card shadow-soft">
               <div className="relative aspect-[4/3] bg-muted">
