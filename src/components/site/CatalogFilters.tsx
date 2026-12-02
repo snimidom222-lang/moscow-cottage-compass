@@ -136,9 +136,9 @@ export function CatalogFilters({
       <section>
         <div className="flex items-baseline justify-between">
           <h3 className="font-sans text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-            Цена за сутки
+            Цена за сутки · будни <span className="whitespace-nowrap">(вс–чт)</span>
           </h3>
-          <span className="text-sm font-medium">
+          <span className="shrink-0 whitespace-nowrap pl-2 text-sm font-medium">
             {price >= PRICE_MAX ? "Любая" : `до ${formatPrice(price)}`}
           </span>
         </div>
@@ -153,7 +153,7 @@ export function CatalogFilters({
             const val = v[0] ?? PRICE_MAX;
             onChange({ price: val >= PRICE_MAX ? undefined : val });
           }}
-          aria-label="Максимальная цена"
+          aria-label="Максимальная цена за сутки (будни)"
         />
       </section>
 
@@ -162,7 +162,7 @@ export function CatalogFilters({
           <h3 className="font-sans text-xs font-semibold uppercase tracking-widest text-muted-foreground">
             Цена за выходные (Пт–Вс)
           </h3>
-          <span className="text-sm font-medium">
+          <span className="shrink-0 whitespace-nowrap pl-2 text-sm font-medium">
             {weekendPrice >= PRICE_MAX ? "Любая" : `до ${formatPrice(weekendPrice)}`}
           </span>
         </div>

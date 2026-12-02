@@ -66,7 +66,7 @@ function CatalogPage() {
 
   const chips: { label: string; clear: Partial<CatalogSearch> }[] = [];
   if (search.guests) chips.push({ label: `от ${search.guests} гостей`, clear: { guests: undefined } });
-  if (search.price) chips.push({ label: `до ${formatPrice(search.price)}`, clear: { price: undefined } });
+  if (search.price) chips.push({ label: `будни до ${formatPrice(search.price)}`, clear: { price: undefined } });
   if (search.weekendPrice)
     chips.push({
       label: `выходные до ${formatPrice(search.weekendPrice)}`,
