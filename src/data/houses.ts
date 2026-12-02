@@ -93,6 +93,11 @@ export interface House {
 }
 
 /** Example houses plus owner houses approved by a manager. */
+/** What a night on Friday or Saturday costs: the owner's weekend rate, or the usual price. */
+export function weekendPriceOf(h: Pick<House, "pricePerNight" | "weekendPricePerNight">): number {
+  return h.weekendPricePerNight ?? h.pricePerNight;
+}
+
 export function mergeCatalog(ownerHouses: House[]): House[] {
   return [...ownerHouses, ...HOUSES];
 }
@@ -349,6 +354,8 @@ export type SortKey = "popular" | "price-asc" | "price-desc";
 export interface HouseFilters {
   guests?: number | undefined;
   price?: number | undefined;
+  /** Maximum price for a weekend night (Friday or Saturday). */
+  weekendPrice?: number | undefined;
   amenities?: AmenityKey[] | undefined;
   direction?: Direction | undefined;
   side?: Side | undefined;
@@ -356,11 +363,13 @@ export interface HouseFilters {
 }
 
 /** A house matches when it fits at least `guests` people, costs at most `price`
- * per night, has every selected amenity and lies on the selected direction. */
+ * per night and at most `weekendPrice` for a weekend night, has every selected
+ * amenity and lies on the selected direction. */
 export function filterHouses(houses: House[], f: HouseFilters): House[] {
   const result = houses.filter((h) => {
     if (f.guests && h.guests < f.guests) return false;
     if (f.price && h.pricePerNight > f.price) return false;
+    if (f.weekendPrice && weekendPriceOf(h) > f.weekendPrice) return false;
     if (f.direction && h.direction !== f.direction) return false;
     if (f.side && directionSide(h.direction) !== f.side) return false;
     if (f.amenities?.length && !f.amenities.every((a) => h.amenities.includes(a))) return false;

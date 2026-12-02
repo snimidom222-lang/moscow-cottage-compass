@@ -40,6 +40,8 @@ export function CatalogFilters({
   const guests = search.guests ?? 1;
   const [price, setPrice] = useState(search.price ?? PRICE_MAX);
   useEffect(() => setPrice(search.price ?? PRICE_MAX), [search.price]);
+  const [weekendPrice, setWeekendPrice] = useState(search.weekendPrice ?? PRICE_MAX);
+  useEffect(() => setWeekendPrice(search.weekendPrice ?? PRICE_MAX), [search.weekendPrice]);
   const selected = search.amenities ?? [];
 
   const toggleAmenity = (key: AmenityKey) => {
@@ -48,7 +50,12 @@ export function CatalogFilters({
   };
 
   const hasFilters =
-    !!search.guests || !!search.price || selected.length > 0 || !!search.direction || !!search.side;
+    !!search.guests ||
+    !!search.price ||
+    !!search.weekendPrice ||
+    selected.length > 0 ||
+    !!search.direction ||
+    !!search.side;
 
   return (
     <div className="flex flex-col gap-8">
@@ -151,6 +158,30 @@ export function CatalogFilters({
       </section>
 
       <section>
+        <div className="flex items-baseline justify-between">
+          <h3 className="font-sans text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+            Цена за выходные (Пт–Вс)
+          </h3>
+          <span className="text-sm font-medium">
+            {weekendPrice >= PRICE_MAX ? "Любая" : `до ${formatPrice(weekendPrice)}`}
+          </span>
+        </div>
+        <Slider
+          className="mt-4"
+          min={PRICE_MIN}
+          max={PRICE_MAX}
+          step={1000}
+          value={[weekendPrice]}
+          onValueChange={(v) => setWeekendPrice(v[0] ?? PRICE_MAX)}
+          onValueCommit={(v) => {
+            const val = v[0] ?? PRICE_MAX;
+            onChange({ weekendPrice: val >= PRICE_MAX ? undefined : val });
+          }}
+          aria-label="Максимальная цена за выходные"
+        />
+      </section>
+
+      <section>
         <h3 className="font-sans text-xs font-semibold uppercase tracking-widest text-muted-foreground">
           Направление
         </h3>
@@ -202,7 +233,7 @@ export function CatalogFilters({
         <Button
           variant="outline"
           onClick={() =>
-            onChange({ guests: undefined, price: undefined, amenities: undefined, direction: undefined, side: undefined })
+            onChange({ guests: undefined, price: undefined, weekendPrice: undefined, amenities: undefined, direction: undefined, side: undefined })
           }
         >
           <RotateCcw /> Сбросить фильтры

@@ -3,6 +3,7 @@ import { AMENITY_KEYS, DIRECTIONS, SIDES, type AmenityKey, type Direction, type 
 export interface CatalogSearch {
   guests?: number | undefined;
   price?: number | undefined;
+  weekendPrice?: number | undefined;
   amenities?: AmenityKey[] | undefined;
   direction?: Direction | undefined;
   side?: Side | undefined;
@@ -32,6 +33,7 @@ export function parseCatalogSearch(raw: Record<string, unknown>): CatalogSearch 
   return {
     guests: toPositiveInt(raw["guests"]),
     price: toPositiveInt(raw["price"]),
+    weekendPrice: toPositiveInt(raw["weekendPrice"]),
     amenities: amenities.length ? amenities : undefined,
     direction,
     side: SIDES.find((x) => x === raw["side"]),
