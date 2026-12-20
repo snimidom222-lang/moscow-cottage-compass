@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { LayoutGrid, Map, Phone, Sparkles, TreePine } from "lucide-react";
 
-export const PHONE_DISPLAY = "+7 (495) 000-00-00";
+export const PHONE_DISPLAY = "+7 (965) 366-63-99";
 export const PHONE_HREF = "tel:+74950000000";
 
 export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
