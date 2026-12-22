@@ -186,6 +186,9 @@ function HousePage() {
               <p className="mt-2 text-sm text-muted-foreground">
                 Выходные (пт–вс): {formatPrice(house.weekendPricePerNight ?? house.pricePerNight)}
               </p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Новый год (31.12–2.01): {house.newYearPrice != null ? formatPrice(house.newYearPrice) : "по запросу"}
+              </p>
               <ul className="mt-4 space-y-2 text-sm">
                 <li className="flex items-center gap-2">
                   <Users className="size-4 text-primary" aria-hidden />
