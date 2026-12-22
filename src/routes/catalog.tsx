@@ -72,6 +72,11 @@ function CatalogPage() {
       label: `выходные до ${formatPrice(search.weekendPrice)}`,
       clear: { weekendPrice: undefined },
     });
+  if (search.newYearPrice)
+    chips.push({
+      label: `Новый год до ${formatPrice(search.newYearPrice)}`,
+      clear: { newYearPrice: undefined },
+    });
   if (search.direction) chips.push({ label: search.direction, clear: { direction: undefined } });
   if (search.side) chips.push({ label: search.side, clear: { side: undefined } });
   search.amenities?.forEach((a) =>
@@ -208,7 +213,7 @@ function CatalogPage() {
                 <Button
                   className="mt-6"
                   onClick={() =>
-                    update({ guests: undefined, price: undefined, weekendPrice: undefined, amenities: undefined, direction: undefined, side: undefined })
+                    update({ guests: undefined, price: undefined, weekendPrice: undefined, newYearPrice: undefined, amenities: undefined, direction: undefined, side: undefined })
                   }
                 >
                   Сбросить фильтры

@@ -10,6 +10,12 @@ function withWeekendRate(id: string, rate: number | null): House {
   return { ...house, weekendPricePerNight: rate };
 }
 
+function withNewYearPrice(id: string, rate: number | null): House {
+  const house = HOUSES.find((h) => h.id === id);
+  if (!house) throw new Error(`no such house in the catalog: ${id}`);
+  return { ...house, newYearPrice: rate };
+}
+
 describe("filterHouses", () => {
   it("keeps only houses that fit at least the requested number of guests", () => {
     const result = filterHouses(HOUSES, { guests: 20 });
@@ -59,6 +65,18 @@ describe("filterHouses", () => {
     ).toEqual(["barnhouse-yakhroma"]);
   });
 
+  it("treats the New Year limit as an inclusive total for 31.12–2.01", () => {
+    const houses = [withNewYearPrice("sosnovyi-dom-istra", 964000)];
+    expect(filterHouses(houses, { newYearPrice: 964000 })).toHaveLength(1);
+    expect(filterHouses(houses, { newYearPrice: 963999 })).toEqual([]);
+  });
+
+  it("excludes houses without a New Year price only when that filter is active", () => {
+    const houses = [withNewYearPrice("sosnovyi-dom-istra", null)];
+    expect(filterHouses(houses, {})).toHaveLength(1);
+    expect(filterHouses(houses, { newYearPrice: 1000000 })).toEqual([]);
+  });
+
   it("filters by side of the world, including all its highways", () => {
     const result = filterHouses(HOUSES, { side: "Запад" });
     expect(result.length).toBeGreaterThan(0);
@@ -91,5 +109,10 @@ describe("parseCatalogSearch", () => {
   it("reads the weekend price limit and ignores a broken one", () => {
     expect(parseCatalogSearch({ weekendPrice: "25000" }).weekendPrice).toBe(25000);
     expect(parseCatalogSearch({ weekendPrice: "-5" }).weekendPrice).toBeUndefined();
+  });
+
+  it("reads the New Year price limit and ignores a broken one", () => {
+    expect(parseCatalogSearch({ newYearPrice: "964000" }).newYearPrice).toBe(964000);
+    expect(parseCatalogSearch({ newYearPrice: "-5" }).newYearPrice).toBeUndefined();
   });
 });

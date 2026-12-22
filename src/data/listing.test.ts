@@ -36,6 +36,12 @@ describe("owner house form", () => {
     expect(formToRow(valid).weekend_price_per_night).toBeNull();
   });
 
+  it("passes an owner's New Year price through to the catalog house", () => {
+    const row = { id: "new-year", ...formToRow(valid), new_year_price: 964000 };
+    expect(listingToHouse(row, []).newYearPrice).toBe(964000);
+    expect(listingToHouse({ id: "no-new-year", ...formToRow(valid) }, []).newYearPrice).toBeNull();
+  });
+
   it("requires a price, guest count, at least one photo and one free day", () => {
     expect(listingFormSchema.safeParse(valid).success).toBe(true);
     expect(listingFormSchema.safeParse({ ...valid, pricePerNight: Number.NaN }).success).toBe(false);

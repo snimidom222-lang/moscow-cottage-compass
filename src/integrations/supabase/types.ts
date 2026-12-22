@@ -82,6 +82,7 @@ export type Database = {
           lng: number | null
           min_nights: number
           moderation_note: string | null
+          new_year_price: number | null
           owner_id: string
           photos: string[]
           price_per_night: number
@@ -107,6 +108,7 @@ export type Database = {
           lng?: number | null
           min_nights?: number
           moderation_note?: string | null
+          new_year_price?: number | null
           owner_id: string
           photos?: string[]
           price_per_night: number
@@ -131,6 +133,7 @@ export type Database = {
           lng?: number | null
           min_nights?: number
           moderation_note?: string | null
+          new_year_price?: number | null
           owner_id?: string
           photos?: string[]
           price_per_night?: number

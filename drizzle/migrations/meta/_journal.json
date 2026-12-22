@@ -29,6 +29,13 @@
       "when": 1796147132619,
       "tag": "0003_drop_public_photo_read",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797959707416,
+      "tag": "0004_add_new_year_price",
+      "breakpoints": true
     }
   ]
 }
