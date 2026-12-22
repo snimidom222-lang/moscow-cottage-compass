@@ -180,7 +180,7 @@ function HousePage() {
             <div className="rounded-3xl bg-card p-6 shadow-lift">
               <p className="text-sm text-muted-foreground">Стоимость</p>
               <p className="mt-1 font-display text-4xl">
-                {formatPrice(house.pricePerNight)}
+                от {formatPrice(house.pricePerNight)}
                 <span className="font-sans text-base text-muted-foreground"> / сутки · будни</span>
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
