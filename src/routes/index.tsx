@@ -46,8 +46,8 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const GUEST_OPTIONS = [2, 4, 6, 8, 10, 15, 20, 30, 40, 50, 100];
-const BUDGET_OPTIONS = [15000, 20000, 30000, 50000, 70000, 80000, 100000, 150000, 200000, 300000, 500000];
+const GUEST_OPTIONS = [2, 4, 6, 8, 10, 15, 20, 30];
+const BUDGET_OPTIONS = [15000, 20000, 30000, 50000, 70000, 80000, 100000];
 const ANY = "any";
 
 function HeroSearch() {
