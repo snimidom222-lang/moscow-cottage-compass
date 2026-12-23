@@ -66,11 +66,31 @@ export function HouseCard({ house }: { house: House }) {
             <BedDouble className="size-4" aria-hidden /> {house.bedrooms} спальни
           </span>
         </div>
-        <div className="mt-auto flex items-baseline justify-between border-t pt-3">
-          <span className="text-lg font-semibold text-foreground">
-            {formatPrice(house.pricePerNight)}
-          </span>
-          <span className="text-sm text-muted-foreground">за сутки · будни</span>
+        <div className="mt-auto space-y-2 border-t pt-3">
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="whitespace-nowrap text-lg font-semibold text-foreground">
+              от {formatPrice(house.pricePerNight)}
+            </span>
+            <span className="text-sm text-muted-foreground">за сутки · будни</span>
+          </div>
+          {house.weekendPricePerNight != null && (
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="whitespace-nowrap text-lg font-semibold text-foreground">
+                от {formatPrice(house.weekendPricePerNight)}
+              </span>
+              <span className="text-sm text-muted-foreground">Выходные (пт–вс)</span>
+            </div>
+          )}
+          {house.newYearPrice != null && (
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="whitespace-nowrap text-lg font-semibold text-primary">
+                от {formatPrice(house.newYearPrice)}
+              </span>
+              <span className="text-right text-xs text-muted-foreground">
+                Новый год · 31.12–2.01
+              </span>
+            </div>
+          )}
         </div>
       </div>
     </Link>

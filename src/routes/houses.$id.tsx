@@ -180,11 +180,14 @@ function HousePage() {
             <div className="rounded-3xl bg-card p-6 shadow-lift">
               <p className="text-sm text-muted-foreground">Стоимость</p>
               <p className="mt-1 font-display text-4xl">
-                {formatPrice(house.pricePerNight)}
+                от {formatPrice(house.pricePerNight)}
                 <span className="font-sans text-base text-muted-foreground"> / сутки · будни</span>
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
                 Выходные (пт–вс): {formatPrice(house.weekendPricePerNight ?? house.pricePerNight)}
+              </p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Новый год (31.12–2.01): {house.newYearPrice != null ? formatPrice(house.newYearPrice) : "по запросу"}
               </p>
               <ul className="mt-4 space-y-2 text-sm">
                 <li className="flex items-center gap-2">

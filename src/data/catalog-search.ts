@@ -4,6 +4,8 @@ export interface CatalogSearch {
   guests?: number | undefined;
   price?: number | undefined;
   weekendPrice?: number | undefined;
+  newYearPrice?: number | undefined;
+  distance?: number | undefined;
   amenities?: AmenityKey[] | undefined;
   direction?: Direction | undefined;
   side?: Side | undefined;
@@ -14,6 +16,11 @@ export interface CatalogSearch {
 function toPositiveInt(v: unknown): number | undefined {
   const n = typeof v === "number" ? v : typeof v === "string" ? Number(v) : NaN;
   return Number.isFinite(n) && n > 0 ? Math.round(n) : undefined;
+}
+
+function toNonNegativeInt(v: unknown): number | undefined {
+  const n = typeof v === "number" ? v : typeof v === "string" ? Number(v) : NaN;
+  return Number.isFinite(n) && n >= 0 ? Math.round(n) : undefined;
 }
 
 export function parseCatalogSearch(raw: Record<string, unknown>): CatalogSearch {
@@ -34,6 +41,8 @@ export function parseCatalogSearch(raw: Record<string, unknown>): CatalogSearch 
     guests: toPositiveInt(raw["guests"]),
     price: toPositiveInt(raw["price"]),
     weekendPrice: toPositiveInt(raw["weekendPrice"]),
+    newYearPrice: toPositiveInt(raw["newYearPrice"]),
+    distance: toNonNegativeInt(raw["distance"]),
     amenities: amenities.length ? amenities : undefined,
     direction,
     side: SIDES.find((x) => x === raw["side"]),

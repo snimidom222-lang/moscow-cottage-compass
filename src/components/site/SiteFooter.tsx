@@ -38,7 +38,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-forest-foreground/15 py-5 text-center text-xs opacity-60">
-        © {2026} Загородом
+        © 2026 СнимиДом
       </div>
     </footer>
   );

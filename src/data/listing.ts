@@ -96,6 +96,7 @@ export interface ListingRow {
   distance_km: number;
   price_per_night: number;
   weekend_price_per_night?: number | null;
+  new_year_price?: number | null;
   guests: number;
   bedrooms: number;
   area_m2: number;
@@ -142,6 +143,7 @@ export function listingToHouse(row: ListingRow, photoUrls: string[]): House {
     distanceKm: row.distance_km,
     pricePerNight: row.price_per_night,
     weekendPricePerNight: row.weekend_price_per_night ?? null,
+    newYearPrice: row.new_year_price ?? null,
     guests: row.guests,
     bedrooms: row.bedrooms,
     areaM2: row.area_m2,

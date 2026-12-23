@@ -78,6 +78,8 @@ export interface House {
   distanceKm: number;
   pricePerNight: number;
   weekendPricePerNight?: number | null;
+  /** Total price for the New Year stay from December 31 to January 2. */
+  newYearPrice?: number | null;
   guests: number;
   bedrooms: number;
   areaM2: number;
@@ -358,6 +360,10 @@ export interface HouseFilters {
   price?: number | undefined;
   /** Maximum price for a weekend night (Friday or Saturday). */
   weekendPrice?: number | undefined;
+  /** Maximum total price for December 31–January 2; houses without a rate do not match. */
+  newYearPrice?: number | undefined;
+  /** Maximum distance from MKAD in kilometres. */
+  distance?: number | undefined;
   amenities?: AmenityKey[] | undefined;
   direction?: Direction | undefined;
   side?: Side | undefined;
@@ -365,13 +371,15 @@ export interface HouseFilters {
 }
 
 /** A house matches when it fits at least `guests` people, costs at most `price`
- * per night and at most `weekendPrice` for a weekend night, has every selected
- * amenity and lies on the selected direction. */
+ * per night, at most `weekendPrice` for a weekend night and at most `newYearPrice`
+ * for December 31–January 2, has every selected amenity and lies on the selected direction. */
 export function filterHouses(houses: House[], f: HouseFilters): House[] {
   const result = houses.filter((h) => {
     if (f.guests && h.guests < f.guests) return false;
     if (f.price && h.pricePerNight > f.price) return false;
     if (f.weekendPrice && weekendPriceOf(h) > f.weekendPrice) return false;
+    if (f.newYearPrice && (h.newYearPrice == null || h.newYearPrice > f.newYearPrice)) return false;
+    if (f.distance !== undefined && h.distanceKm > f.distance) return false;
     if (f.direction && h.direction !== f.direction) return false;
     if (f.side && directionSide(h.direction) !== f.side) return false;
     if (f.amenities?.length && !f.amenities.every((a) => h.amenities.includes(a))) return false;
@@ -387,6 +395,10 @@ export function filterHouses(houses: House[], f: HouseFilters): House[] {
 
 export const PRICE_MIN = 10000;
 export const PRICE_MAX = 100000;
+export const NEW_YEAR_PRICE_MIN = 1000;
+export const NEW_YEAR_PRICE_MAX = 1000000;
+export const DISTANCE_MIN = 0;
+export const DISTANCE_MAX = 100;
 
 export function formatPrice(n: number): string {
   return new Intl.NumberFormat("ru-RU").format(n) + " ₽";
