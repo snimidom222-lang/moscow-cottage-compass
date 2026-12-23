@@ -70,7 +70,7 @@ export function HouseCard({ house }: { house: House }) {
           {house.newYearPrice != null && (
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-lg font-semibold text-primary">
-                {formatPrice(house.newYearPrice)}
+                от {formatPrice(house.newYearPrice)}
               </span>
               <span className="text-right text-xs text-muted-foreground">
                 Новый год · 31.12–2.01
@@ -79,7 +79,7 @@ export function HouseCard({ house }: { house: House }) {
           )}
           <div className="flex items-baseline justify-between gap-2">
             <span className="text-lg font-semibold text-foreground">
-              {formatPrice(house.pricePerNight)}
+              от {formatPrice(house.pricePerNight)}
             </span>
             <span className="text-sm text-muted-foreground">за сутки · будни</span>
           </div>
