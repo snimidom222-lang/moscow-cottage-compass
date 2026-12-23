@@ -78,7 +78,7 @@ export function HouseCard({ house }: { house: House }) {
               <span className="whitespace-nowrap text-lg font-semibold text-foreground">
                 от {formatPrice(house.weekendPricePerNight)}
               </span>
-              <span className="text-sm text-muted-foreground">Выходные (пт–вс)</span>
+              <span className="text-sm text-muted-foreground">Полные выходные (пт–вс)</span>
             </div>
           )}
           {house.newYearPrice != null && (
