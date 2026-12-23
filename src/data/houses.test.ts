@@ -77,6 +77,21 @@ describe("filterHouses", () => {
     expect(filterHouses(houses, { newYearPrice: 1000000 })).toEqual([]);
   });
 
+  it("treats distance from MKAD as an inclusive maximum in kilometres", () => {
+    const result = filterHouses(HOUSES, { distance: 30 });
+    expect(result.map((h) => h.id).sort()).toEqual([
+      "dacha-serebryanyi-bor",
+      "dom-u-reki-pakhra",
+      "kottedzh-pushkino",
+      "osobnyak-zhukovka",
+      "sportivnaya-usadba-ramenskoe",
+      "villa-nakhabino",
+    ]);
+    expect(filterHouses(HOUSES, { distance: 0 }).map((h) => h.id)).toEqual([
+      "dacha-serebryanyi-bor",
+    ]);
+  });
+
   it("filters by side of the world, including all its highways", () => {
     const result = filterHouses(HOUSES, { side: "Запад" });
     expect(result.length).toBeGreaterThan(0);
@@ -114,5 +129,11 @@ describe("parseCatalogSearch", () => {
   it("reads the New Year price limit and ignores a broken one", () => {
     expect(parseCatalogSearch({ newYearPrice: "964000" }).newYearPrice).toBe(964000);
     expect(parseCatalogSearch({ newYearPrice: "-5" }).newYearPrice).toBeUndefined();
+  });
+
+  it("reads the distance limit, including zero, and ignores a broken one", () => {
+    expect(parseCatalogSearch({ distance: "100" }).distance).toBe(100);
+    expect(parseCatalogSearch({ distance: "0" }).distance).toBe(0);
+    expect(parseCatalogSearch({ distance: "-5" }).distance).toBeUndefined();
   });
 });

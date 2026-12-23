@@ -15,6 +15,8 @@ import type { CatalogSearch } from "@/data/catalog-search";
 import {
   AMENITIES,
   DIRECTIONS,
+  DISTANCE_MAX,
+  DISTANCE_MIN,
   NEW_YEAR_PRICE_MAX,
   NEW_YEAR_PRICE_MIN,
   PRICE_MAX,
@@ -46,6 +48,8 @@ export function CatalogFilters({
   useEffect(() => setWeekendPrice(search.weekendPrice ?? PRICE_MAX), [search.weekendPrice]);
   const [newYearPrice, setNewYearPrice] = useState(search.newYearPrice ?? NEW_YEAR_PRICE_MAX);
   useEffect(() => setNewYearPrice(search.newYearPrice ?? NEW_YEAR_PRICE_MAX), [search.newYearPrice]);
+  const [distance, setDistance] = useState(search.distance ?? DISTANCE_MAX);
+  useEffect(() => setDistance(search.distance ?? DISTANCE_MAX), [search.distance]);
   const selected = search.amenities ?? [];
 
   const toggleAmenity = (key: AmenityKey) => {
@@ -58,6 +62,7 @@ export function CatalogFilters({
     !!search.price ||
     !!search.weekendPrice ||
     !!search.newYearPrice ||
+    search.distance !== undefined ||
     selected.length > 0 ||
     !!search.direction ||
     !!search.side;
@@ -211,6 +216,30 @@ export function CatalogFilters({
       </section>
 
       <section>
+        <div className="flex items-baseline justify-between gap-2">
+          <h3 className="font-sans text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+            Удалённость от МКАД
+          </h3>
+          <span className="shrink-0 whitespace-nowrap text-sm font-medium">
+            {distance >= DISTANCE_MAX ? "Любая" : `до ${distance} км`}
+          </span>
+        </div>
+        <Slider
+          className="mt-4"
+          min={DISTANCE_MIN}
+          max={DISTANCE_MAX}
+          step={5}
+          value={[distance]}
+          onValueChange={(v) => setDistance(v[0] ?? DISTANCE_MAX)}
+          onValueCommit={(v) => {
+            const val = v[0] ?? DISTANCE_MAX;
+            onChange({ distance: val >= DISTANCE_MAX ? undefined : val });
+          }}
+          aria-label="Максимальная удалённость от МКАД"
+        />
+      </section>
+
+      <section>
         <h3 className="font-sans text-xs font-semibold uppercase tracking-widest text-muted-foreground">
           Направление
         </h3>
@@ -262,7 +291,7 @@ export function CatalogFilters({
         <Button
           variant="outline"
           onClick={() =>
-            onChange({ guests: undefined, price: undefined, weekendPrice: undefined, newYearPrice: undefined, amenities: undefined, direction: undefined, side: undefined })
+            onChange({ guests: undefined, price: undefined, weekendPrice: undefined, newYearPrice: undefined, distance: undefined, amenities: undefined, direction: undefined, side: undefined })
           }
         >
           <RotateCcw /> Сбросить фильтры

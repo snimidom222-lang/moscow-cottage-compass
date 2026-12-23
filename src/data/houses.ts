@@ -362,6 +362,8 @@ export interface HouseFilters {
   weekendPrice?: number | undefined;
   /** Maximum total price for December 31–January 2; houses without a rate do not match. */
   newYearPrice?: number | undefined;
+  /** Maximum distance from MKAD in kilometres. */
+  distance?: number | undefined;
   amenities?: AmenityKey[] | undefined;
   direction?: Direction | undefined;
   side?: Side | undefined;
@@ -377,6 +379,7 @@ export function filterHouses(houses: House[], f: HouseFilters): House[] {
     if (f.price && h.pricePerNight > f.price) return false;
     if (f.weekendPrice && weekendPriceOf(h) > f.weekendPrice) return false;
     if (f.newYearPrice && (h.newYearPrice == null || h.newYearPrice > f.newYearPrice)) return false;
+    if (f.distance !== undefined && h.distanceKm > f.distance) return false;
     if (f.direction && h.direction !== f.direction) return false;
     if (f.side && directionSide(h.direction) !== f.side) return false;
     if (f.amenities?.length && !f.amenities.every((a) => h.amenities.includes(a))) return false;
@@ -394,6 +397,8 @@ export const PRICE_MIN = 10000;
 export const PRICE_MAX = 100000;
 export const NEW_YEAR_PRICE_MIN = 1000;
 export const NEW_YEAR_PRICE_MAX = 1000000;
+export const DISTANCE_MIN = 0;
+export const DISTANCE_MAX = 100;
 
 export function formatPrice(n: number): string {
   return new Intl.NumberFormat("ru-RU").format(n) + " ₽";
