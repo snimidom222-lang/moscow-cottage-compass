@@ -71,14 +71,14 @@ export function HouseCard({ house }: { house: House }) {
             <span className="whitespace-nowrap text-lg font-semibold text-foreground">
               от {formatPrice(house.pricePerNight)}
             </span>
-            <span className="text-sm text-muted-foreground">за сутки · будни</span>
+            <span className="text-sm text-muted-foreground">За сутки · будни</span>
           </div>
           {house.weekendPricePerNight != null && (
             <div className="flex items-baseline justify-between gap-2">
               <span className="whitespace-nowrap text-lg font-semibold text-foreground">
                 от {formatPrice(house.weekendPricePerNight)}
               </span>
-              <span className="text-sm text-muted-foreground">Полные выходные (пт–вс)</span>
+              <span className="text-sm text-muted-foreground">Полные выходные</span>
             </div>
           )}
           {house.newYearPrice != null && (
@@ -86,9 +86,7 @@ export function HouseCard({ house }: { house: House }) {
               <span className="whitespace-nowrap text-lg font-semibold text-primary">
                 от {formatPrice(house.newYearPrice)}
               </span>
-              <span className="text-right text-xs text-muted-foreground">
-                Новый год · 31.12–2.01
-              </span>
+              <span className="text-right text-xs text-muted-foreground">Новый год</span>
             </div>
           )}
         </div>
