@@ -86,7 +86,7 @@ export function HouseCard({ house }: { house: House }) {
               <span className="whitespace-nowrap text-lg font-semibold text-primary">
                 от {formatPrice(house.newYearPrice)}
               </span>
-              <span className="text-right text-xs text-muted-foreground">Новый год</span>
+              <span className="text-sm text-muted-foreground">Новый год</span>
             </div>
           )}
         </div>
