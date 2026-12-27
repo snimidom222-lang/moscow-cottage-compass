@@ -17,8 +17,6 @@ import {
   DIRECTIONS,
   DISTANCE_MAX,
   DISTANCE_MIN,
-  NEW_YEAR_PRICE_MAX,
-  NEW_YEAR_PRICE_MIN,
   PRICE_MAX,
   PRICE_MIN,
   SIDES,
@@ -46,8 +44,6 @@ export function CatalogFilters({
   useEffect(() => setPrice(search.price ?? PRICE_MAX), [search.price]);
   const [weekendPrice, setWeekendPrice] = useState(search.weekendPrice ?? PRICE_MAX);
   useEffect(() => setWeekendPrice(search.weekendPrice ?? PRICE_MAX), [search.weekendPrice]);
-  const [newYearPrice, setNewYearPrice] = useState(search.newYearPrice ?? NEW_YEAR_PRICE_MAX);
-  useEffect(() => setNewYearPrice(search.newYearPrice ?? NEW_YEAR_PRICE_MAX), [search.newYearPrice]);
   const [distance, setDistance] = useState(search.distance ?? DISTANCE_MAX);
   useEffect(() => setDistance(search.distance ?? DISTANCE_MAX), [search.distance]);
   const selected = search.amenities ?? [];
@@ -61,7 +57,6 @@ export function CatalogFilters({
     !!search.guests ||
     !!search.price ||
     !!search.weekendPrice ||
-    !!search.newYearPrice ||
     search.distance !== undefined ||
     selected.length > 0 ||
     !!search.direction ||
@@ -192,30 +187,6 @@ export function CatalogFilters({
       </section>
 
       <section>
-        <div className="flex items-baseline justify-between">
-          <h3 className="font-sans text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-            Новый год <span className="whitespace-nowrap">(31.12–2.01)</span>
-          </h3>
-          <span className="shrink-0 whitespace-nowrap pl-2 text-sm font-medium">
-            {newYearPrice >= NEW_YEAR_PRICE_MAX ? "Любая" : `до ${formatPrice(newYearPrice)}`}
-          </span>
-        </div>
-        <Slider
-          className="mt-4"
-          min={NEW_YEAR_PRICE_MIN}
-          max={NEW_YEAR_PRICE_MAX}
-          step={1000}
-          value={[newYearPrice]}
-          onValueChange={(v) => setNewYearPrice(v[0] ?? NEW_YEAR_PRICE_MAX)}
-          onValueCommit={(v) => {
-            const val = v[0] ?? NEW_YEAR_PRICE_MAX;
-            onChange({ newYearPrice: val >= NEW_YEAR_PRICE_MAX ? undefined : val });
-          }}
-          aria-label="Максимальная цена на Новый год (31.12–2.01)"
-        />
-      </section>
-
-      <section>
         <div className="flex items-baseline justify-between gap-2">
           <h3 className="font-sans text-xs font-semibold uppercase tracking-widest text-muted-foreground">
             Удалённость от МКАД
@@ -291,7 +262,7 @@ export function CatalogFilters({
         <Button
           variant="outline"
           onClick={() =>
-            onChange({ guests: undefined, price: undefined, weekendPrice: undefined, newYearPrice: undefined, distance: undefined, amenities: undefined, direction: undefined, side: undefined })
+            onChange({ guests: undefined, price: undefined, weekendPrice: undefined, distance: undefined, amenities: undefined, direction: undefined, side: undefined })
           }
         >
           <RotateCcw /> Сбросить фильтры

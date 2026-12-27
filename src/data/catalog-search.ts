@@ -4,7 +4,6 @@ export interface CatalogSearch {
   guests?: number | undefined;
   price?: number | undefined;
   weekendPrice?: number | undefined;
-  newYearPrice?: number | undefined;
   distance?: number | undefined;
   amenities?: AmenityKey[] | undefined;
   direction?: Direction | undefined;
@@ -41,7 +40,6 @@ export function parseCatalogSearch(raw: Record<string, unknown>): CatalogSearch 
     guests: toPositiveInt(raw["guests"]),
     price: toPositiveInt(raw["price"]),
     weekendPrice: toPositiveInt(raw["weekendPrice"]),
-    newYearPrice: toPositiveInt(raw["newYearPrice"]),
     distance: toNonNegativeInt(raw["distance"]),
     amenities: amenities.length ? amenities : undefined,
     direction,

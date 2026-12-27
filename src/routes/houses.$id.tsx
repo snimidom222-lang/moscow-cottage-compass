@@ -184,10 +184,10 @@ function HousePage() {
                 <span className="font-sans text-base text-muted-foreground"> / сутки · будни</span>
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
-                Выходные (пт–вс): {formatPrice(house.weekendPricePerNight ?? house.pricePerNight)}
+                Выходные (пт–вс): от {formatPrice(house.weekendPricePerNight ?? house.pricePerNight)}
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
-                Новый год (31.12–2.01): {house.newYearPrice != null ? formatPrice(house.newYearPrice) : "по запросу"}
+                Новый год (31.12–2.01): {house.newYearPrice != null ? `от ${formatPrice(house.newYearPrice)}` : "по запросу"}
               </p>
               <ul className="mt-4 space-y-2 text-sm">
                 <li className="flex items-center gap-2">
